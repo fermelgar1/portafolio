@@ -2,9 +2,9 @@ import type { SiteContent } from "./types";
 
 const en: SiteContent = {
   meta: {
-    title: "Omnichannel Visibility: SEO, GEO & Vertical Video | Fernando Melgar",
+    title: "Get Your Business on Google & Google Maps | Fernando Melgar",
     description:
-      "I make your business the first answer on Google, social media and AI assistants. Ultra-fast websites, local SEO, Generative Engine Optimization and short-form video for US, Canada and Mexico.",
+      "Not showing up on Google Maps or ChatGPT? Fast small business websites, Google profile setup and short videos to get more customers. US, Canada, Mexico.",
     tagline:
       "Boutique agency that makes high-ticket businesses the first answer on Google, social media and AI search through technical SEO, GEO and vertical video.",
   },
@@ -18,24 +18,24 @@ const en: SiteContent = {
   },
   hero: {
     badge: "Web architecture & SEO proven on high-traffic platforms",
-    title: "I make your business the first answer on Google, social media and AI",
+    title: "Get customers to find you on Google, Google Maps and ChatGPT",
     subtitle:
       "One system that connects short-form video, an ultra-fast website and structured data, so customers find you on Google Maps, on Instagram and TikTok, and when they ask ChatGPT, Gemini or Perplexity.",
     primaryCta: "Book a free audit",
     secondaryCta: "See the case study",
   },
   problem: {
-    title: "Fragmented presence vs. an omnichannel system",
+    title: "Why your business doesn't show up on Google, even if you post on social",
     intro:
       "Most businesses post on social, have a website and hope for results. Without a link between channels, every effort leaks away.",
-    traditionalTitle: "Traditional approach",
+    traditionalTitle: "What most businesses do",
     traditional: [
       "Social media disconnected from search intent",
       "Slow websites on heavy platforms Google penalizes",
       "Zero presence in ChatGPT, Gemini or Perplexity",
       "Neglected Google Maps reviews",
     ],
-    omnichannelTitle: "Omnichannel system",
+    omnichannelTitle: "What I do: everything connected",
     omnichannel: [
       "Short videos answering real customer questions",
       "Retention that turns into website visits",
@@ -46,7 +46,7 @@ const en: SiteContent = {
     ],
   },
   authority: {
-    title: "Frontend engineering and SEO proven at scale",
+    title: "Real experience building websites Google can find",
     intro:
       "Before working with local businesses, I optimized performance and technical SEO in high-volume environments. The same rigor goes into every site I ship.",
     highlights: [
@@ -68,13 +68,13 @@ const en: SiteContent = {
       "Pilot project in progress. Real metrics will be published here: calls, organic reach, bookings and AI mentions.",
   },
   services: {
-    title: "Services & pricing",
+    title: "Pricing: website, Google Maps and video for your business",
     intro: "Start with the digital foundations, then scale with a monthly content and visibility retainer.",
     cta: "Request an audit",
     packages: [
       {
         id: "digital-foundations",
-        name: "Digital Foundations",
+        name: "Website + Google Maps profile",
         billing: "One-time",
         price: "$750 – $1,200 USD",
         priceFrom: 750,
@@ -91,7 +91,7 @@ const en: SiteContent = {
       },
       {
         id: "local-visibility-retainer",
-        name: "Local Visibility Retainer",
+        name: "Monthly plan: Google Maps & video",
         billing: "Monthly",
         price: "$650 – $950 USD/mo",
         priceFrom: 650,
@@ -108,7 +108,7 @@ const en: SiteContent = {
       },
       {
         id: "omnichannel-pro-retainer",
-        name: "Omnichannel Pro Retainer",
+        name: "Full monthly plan: Google, social & ChatGPT",
         billing: "Monthly",
         price: "$1,200 – $1,800 USD/mo",
         priceFrom: 1200,
@@ -128,39 +128,44 @@ const en: SiteContent = {
     title: "Frequently asked questions",
     items: [
       {
-        question: "What is GEO (Generative Engine Optimization) and why does my business need it?",
+        question: "How do I get my business recommended by ChatGPT?",
         answer:
-          "GEO is optimization for generative engines like ChatGPT, Gemini and Perplexity. More and more people ask AI which dentist, lawyer or clinic to choose. If your business lacks structured data and clear, crawlable information, AI recommends your competitors instead.",
+          "Through GEO (Generative Engine Optimization), optimization for generative engines like ChatGPT, Gemini and Perplexity. More and more people ask AI which dentist, lawyer or clinic to choose. If your business lacks structured data and clear, crawlable information, AI recommends your competitors instead.",
       },
       {
-        question: "Why isn't a traditional WordPress website enough anymore?",
+        question: "Why is my website slow and not showing up on Google?",
         answer:
           "Template-heavy sites with many plugins load slowly and ship messy HTML. Google rewards speed and semantic clarity, and AI crawlers need clean information. A modern static site loads in under a second and gets indexed better.",
       },
       {
-        question: "How do short videos help with Google rankings?",
+        question: "Do Reels and TikTok videos help my business show up on Google?",
         answer:
           "Each video answers a real customer question. Its transcript becomes a web article with structured data that Google and AI can index. The same piece of content works on social, in search and in AI engines.",
       },
       {
-        question: "What is the difference between local SEO and traditional SEO?",
+        question: "How do I get my business to show up first on Google Maps?",
         answer:
-          "Local SEO gets you into Google Maps and location-based searches such as “dental implants in Austin”. It relies on your Google Business Profile, reviews and location data. Traditional SEO competes for general searches with no location intent.",
+          "Through local SEO, which gets you into Google Maps and location-based searches such as “dental implants in Austin”. It relies on your Google Business Profile, reviews and location data. Traditional SEO competes for general searches with no location intent.",
       },
       {
-        question: "How long does it take to see results from an omnichannel retainer?",
+        question: "How long does it take for my business to show up on Google?",
         answer:
           "Technical and Google Business Profile improvements show up within the first weeks. Sustained growth in reviews, local searches and AI mentions usually consolidates between the second and third month of consistent production.",
       },
       {
-        question: "How does video production work without disrupting my business?",
+        question: "Do I have to film or edit the videos myself?",
         answer:
-          "We use the One-Shoot method: a single 90-minute session at your location with a script of 8 to 10 frequently asked questions. That session produces all of the month's videos and web articles, with no filming or editing on your side.",
+          "No. We use the One-Shoot method: a single 90-minute session at your location with a script of 8 to 10 frequently asked questions. That session produces all of the month's videos and web articles, with no filming or editing on your side.",
+      },
+      {
+        question: "How much does a website for a small business cost?",
+        answer:
+          "A website with a Google Maps profile is a one-time payment of $8,500 to $14,000 MXN. Monthly video and visibility plans range from $7,000 to $18,000 MXN per month. I set the exact price after the free audit.",
       },
     ],
   },
   contact: {
-    title: "Request your express audit",
+    title: "Free audit: where does your business show up today?",
     intro:
       "I'll send you a 60-second video showing where your competitors show up on Google and ChatGPT, and what's missing for you to appear. Free of charge.",
     nameLabel: "Your name",
