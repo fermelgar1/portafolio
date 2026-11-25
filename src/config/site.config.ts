@@ -36,9 +36,9 @@ export const siteConfig = {
   },
 
   contact: {
-    email: "hola@ejemplo.com", // TODO: correo real
+    email: "fermelgar1@gmail.com",
     /** Número internacional sin "+", espacios ni guiones (formato wa.me). */
-    whatsapp: "5210000000000", // TODO: WhatsApp Business real
+    whatsapp: "5210000000000", // TODO: WhatsApp Business real (aún no existe)
     whatsappMessage: {
       es: "Hola, quiero solicitar el diagnóstico gratuito de visibilidad para mi negocio",
       en: "Hi, I'd like to request the free visibility audit for my business",
@@ -58,9 +58,9 @@ export const siteConfig = {
   areaServed: ["Arandas", "Los Altos de Jalisco", "Guadalajara", "United States", "Canada"],
 
   social: {
-    linkedin: "", // TODO
+    linkedin: "https://www.linkedin.com/in/fernando-melgar-13ab19170/",
     github: "https://github.com/fermelgar1",
-    instagram: "", // TODO
+    instagram: "https://www.instagram.com/fermelgar1/",
     tiktok: "", // TODO
     youtube: "", // TODO
     upwork: "", // TODO (Fase 5)
