@@ -56,7 +56,7 @@ function buildBusiness(locale: Locale, content: SiteContent): JsonLd {
     url: localizedUrl(locale),
     image: absoluteUrl(siteConfig.person.image),
     email: contact.email,
-    telephone: `+${contact.whatsapp}`,
+    ...(contact.whatsapp && { telephone: `+${contact.whatsapp}` }),
     founder: { "@id": ids.person },
     priceRange: "$$",
     address: {

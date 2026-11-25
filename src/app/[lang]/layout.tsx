@@ -3,7 +3,7 @@ import { Geist } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getContent, hasLocale } from "@/content";
-import { defaultLocale, localeTags, locales, localizedUrl, siteConfig } from "@/config/site.config";
+import { absoluteUrl, defaultLocale, localeTags, locales, localizedUrl, siteConfig } from "@/config/site.config";
 import { themeConfig, themeCssVariables } from "@/config/theme.config";
 
 const sans = Geist({ variable: "--font-sans-family", subsets: ["latin"], display: "swap" });
@@ -37,7 +37,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       url: localizedUrl(lang),
       siteName: siteConfig.businessName,
       locale: localeTags[lang].og,
+      images: [{ url: absoluteUrl(siteConfig.ogImage), width: 1200, height: 630, alt: siteConfig.businessName }],
     },
+    twitter: { card: "summary_large_image", images: [absoluteUrl(siteConfig.ogImage)] },
   };
 }
 

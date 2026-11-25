@@ -1,5 +1,5 @@
 import type { SiteContent } from "@/content";
-import { siteConfig, whatsappHref, type Locale } from "@/config/site.config";
+import { siteConfig, contactHref, type Locale } from "@/config/site.config";
 import { Section } from "./Section";
 import { ContactForm } from "./ContactForm";
 
@@ -10,21 +10,28 @@ export function ContactExpress({ locale, content }: { locale: Locale; content: S
       <div className="mx-auto max-w-xl rounded-card border border-line bg-surface-raised p-7 sm:p-9">
         <ContactForm
           whatsapp={siteConfig.contact.whatsapp}
+          email={siteConfig.contact.email}
           labels={{
             name: contact.nameLabel,
             business: contact.businessLabel,
             website: contact.websiteLabel,
             websitePlaceholder: contact.websitePlaceholder,
-            submit: contact.submit,
+            submit: siteConfig.contact.whatsapp ? contact.submit : contact.submitEmail,
           }}
           messageTemplate={contact.messageTemplate}
           websiteSuffix={contact.websiteSuffix}
         />
         <p className="mt-6 text-center text-sm text-ink-muted">
-          <a href={whatsappHref(locale)} rel="noopener" target="_blank" className="font-semibold text-ink underline underline-offset-4">
-            {contact.whatsappFallback}
-          </a>{" "}
-          {contact.emailFallback}{" "}
+          {siteConfig.contact.whatsapp ? (
+            <>
+              <a href={contactHref(locale)} rel="noopener" target="_blank" className="font-semibold text-ink underline underline-offset-4">
+                {contact.whatsappFallback}
+              </a>{" "}
+              {contact.emailFallback}
+            </>
+          ) : (
+            contact.emailDirect
+          )}{" "}
           <a href={`mailto:${siteConfig.contact.email}`} className="underline underline-offset-4">
             {siteConfig.contact.email}
           </a>

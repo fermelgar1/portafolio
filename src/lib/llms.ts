@@ -18,7 +18,7 @@ function essentials() {
     `- Servicios Principales: ${content.services.packages.map((p) => p.name).join(", ")}`,
     `- Ubicación Principal: ${location.city}, ${location.region}, ${location.country}`,
     `- Zona de Cobertura: ${siteConfig.areaServed.join(", ")}`,
-    `- Contacto Directo: ${contact.email} / WhatsApp +${contact.whatsapp}`,
+    `- Contacto Directo: ${contact.email}${contact.whatsapp ? ` / WhatsApp +${contact.whatsapp}` : ""}`,
     `- Idiomas: ${locales.join(", ")}`,
   ];
 }

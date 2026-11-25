@@ -35,10 +35,13 @@ export const siteConfig = {
     image: "/og-image.png", // TODO: foto/retrato real
   },
 
+  /** Imagen para redes (Open Graph/Twitter), 1200x630. TODO: reemplazar la provisional. */
+  ogImage: "/og-image.png",
+
   contact: {
     email: "fermelgar1@gmail.com",
     /** Número internacional sin "+", espacios ni guiones (formato wa.me). */
-    whatsapp: "5210000000000", // TODO: WhatsApp Business real (aún no existe)
+    whatsapp: "" as string, // TODO: WhatsApp Business real. Vacío = CTAs por correo (mailto)
     whatsappMessage: {
       es: "Hola, quiero solicitar el diagnóstico gratuito de visibilidad para mi negocio",
       en: "Hi, I'd like to request the free visibility audit for my business",
@@ -75,9 +78,11 @@ export const siteConfig = {
 
 export type SiteConfig = typeof siteConfig;
 
-export function whatsappHref(locale: Locale, message?: string) {
-  const text = encodeURIComponent(message ?? siteConfig.contact.whatsappMessage[locale]);
-  return `https://wa.me/${siteConfig.contact.whatsapp}?text=${text}`;
+/** Enlace de contacto directo: WhatsApp si hay número configurado; si no, correo. */
+export function contactHref(locale: Locale, message?: string) {
+  const { whatsapp, email, whatsappMessage } = siteConfig.contact;
+  const text = encodeURIComponent(message ?? whatsappMessage[locale]);
+  return whatsapp ? `https://wa.me/${whatsapp}?text=${text}` : `mailto:${email}?body=${text}`;
 }
 
 export function absoluteUrl(path = "") {
