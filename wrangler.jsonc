@@ -1,0 +1,10 @@
+// Cloudflare Workers (static assets): sirve el export estático de `out/`.
+// _redirects y _headers dentro de out/ se aplican igual que en Pages.
+{
+  "name": "portafolio",
+  "compatibility_date": "2026-11-25",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
