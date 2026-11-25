@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
+  // Tailwind genera CSS pequeño: inlinearlo elimina la petición render-blocking.
+  experimental: { inlineCss: true },
   turbopack: {
     rules: {
       "*.css": {

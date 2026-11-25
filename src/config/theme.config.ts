@@ -17,8 +17,8 @@ export const themeConfig = {
     ink: "#eef2fb",
     /** Texto secundario (contraste AA sobre surface) */
     inkMuted: "#a9b4cc",
-    /** Color de marca para CTAs y acentos */
-    brand: "#3b82f6",
+    /** Color de marca para CTAs y acentos (blanco encima ≥ 4.5:1) */
+    brand: "#2563eb",
     /** Texto sobre `brand` */
     brandInk: "#ffffff",
     /** Acento secundario (badges, resaltados) */

@@ -14,7 +14,9 @@ function essentials() {
     "",
     `> ${content.meta.tagline}`,
     "",
-    "## Información Esencial",
+    // llmstxt.org: antes del primer H2 solo texto libre (sin encabezados); los H2 son listas de enlaces.
+    "**Información Esencial**",
+    "",
     `- Servicios Principales: ${content.services.packages.map((p) => p.name).join(", ")}`,
     `- Ubicación Principal: ${location.city}, ${location.region}, ${location.country}`,
     `- Zona de Cobertura: ${siteConfig.areaServed.join(", ")}`,
@@ -27,16 +29,16 @@ function faqSection(locale = defaultLocale) {
   const content = getContent(locale);
   return [
     "",
-    "## Preguntas Frecuentes Clave",
-    ...content.faq.items.flatMap((faq) => ["", `### Q: ${faq.question}`, `A: ${faq.answer}`]),
+    "**Preguntas Frecuentes Clave**",
+    ...content.faq.items.flatMap((faq) => ["", `Q: ${faq.question}`, `A: ${faq.answer}`]),
   ];
 }
 
 function links() {
   const lines = ["", "## Enlaces Oficiales"];
-  for (const locale of locales) lines.push(`- Sitio Web (${locale}): ${localizedUrl(locale)}`);
-  if (siteConfig.caseStudyPath) lines.push(`- Caso de Estudio: ${absoluteUrl(siteConfig.caseStudyPath)}`);
-  lines.push(`- Versión extendida: ${absoluteUrl("/llms-full.txt")}`);
+  for (const locale of locales) lines.push(`- [Sitio Web (${locale})](${localizedUrl(locale)}): página principal en ${locale}`);
+  if (siteConfig.caseStudyPath) lines.push(`- [Caso de Estudio](${absoluteUrl(siteConfig.caseStudyPath)}): proyecto documentado`);
+  lines.push(`- [Versión extendida](${absoluteUrl("/llms-full.txt")}): servicios, autoridad y FAQ completos en todos los idiomas`);
   return lines;
 }
 
