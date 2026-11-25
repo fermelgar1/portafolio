@@ -23,7 +23,7 @@ export const localeTags: Record<Locale, { hreflang: string; og: string; label: s
 
 export const siteConfig = {
   /** URL pública sin barra final. Se puede sobreescribir con NEXT_PUBLIC_SITE_URL. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ejemplo.com").replace(/\/$/, ""), // TODO: dominio real
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://fernandomelgar.dev").replace(/\/$/, ""),
 
   name: "Fernando Melgar",
   /** Nombre comercial del servicio (ProfessionalService). */
@@ -39,7 +39,7 @@ export const siteConfig = {
   ogImage: "/og-image.png",
 
   contact: {
-    email: "fermelgar1@gmail.com",
+    email: "hola@fernandomelgar.dev",
     /** Número internacional sin "+", espacios ni guiones (formato wa.me). */
     whatsapp: "" as string, // TODO: WhatsApp Business real. Vacío = CTAs por correo (mailto)
     whatsappMessage: {

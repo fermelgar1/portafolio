@@ -3,6 +3,12 @@
 {
   "name": "portafolio",
   "compatibility_date": "2026-11-25",
+  // Dominio canónico (apex). www → apex se hace con una Redirect Rule en el dashboard.
+  "routes": [
+    { "pattern": "fernandomelgar.dev", "custom_domain": true },
+    { "pattern": "www.fernandomelgar.dev", "custom_domain": true }
+  ],
+  "workers_dev": false,
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
