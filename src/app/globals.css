@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/*
+ * Los valores reales vienen de src/config/theme.config.ts (inyectados en <head>).
+ * Aquí solo se exponen como utilidades de Tailwind: bg-surface, text-ink, etc.
+ */
+@theme inline {
+  --color-surface: var(--theme-surface);
+  --color-surface-raised: var(--theme-surface-raised);
+  --color-line: var(--theme-line);
+  --color-ink: var(--theme-ink);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-brand: var(--theme-brand);
+  --color-brand-ink: var(--theme-brand-ink);
+  --color-accent: var(--theme-accent);
+  --color-negative: var(--theme-negative);
+  --color-positive: var(--theme-positive);
+  --radius-card: var(--theme-radius);
+  --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+/* Acordeón nativo (<details>) sin JavaScript */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}

@@ -1,0 +1,88 @@
+/** Contrato del contenido. Cada idioma implementa exactamente esta forma. */
+
+export interface Faq {
+  question: string;
+  answer: string;
+}
+
+export interface ServicePackage {
+  id: string;
+  name: string;
+  /** "Pago único" / "Mensual" */
+  billing: string;
+  price: string;
+  /** Precio mínimo numérico para Offer en JSON-LD */
+  priceFrom: number;
+  priceTo: number;
+  currency: "MXN" | "USD";
+  description: string;
+  deliverables: string[];
+  featured?: boolean;
+}
+
+export interface SiteContent {
+  meta: {
+    title: string;
+    description: string;
+    /** Propuesta de valor en una oración (llms.txt) */
+    tagline: string;
+  };
+  nav: {
+    services: string;
+    method: string;
+    faq: string;
+    contact: string;
+    skipToContent: string;
+    switchLanguage: string;
+  };
+  hero: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    primaryCta: string;
+    secondaryCta: string;
+  };
+  problem: {
+    title: string;
+    intro: string;
+    traditionalTitle: string;
+    traditional: string[];
+    omnichannelTitle: string;
+    omnichannel: string[];
+  };
+  authority: {
+    title: string;
+    intro: string;
+    highlights: { title: string; body: string }[];
+    caseStudyTitle: string;
+    caseStudyPending: string;
+  };
+  services: {
+    title: string;
+    intro: string;
+    cta: string;
+    packages: ServicePackage[];
+  };
+  faq: {
+    title: string;
+    items: Faq[];
+  };
+  contact: {
+    title: string;
+    intro: string;
+    nameLabel: string;
+    businessLabel: string;
+    websiteLabel: string;
+    websitePlaceholder: string;
+    submit: string;
+    whatsappFallback: string;
+    emailFallback: string;
+    /** Placeholders: {name}, {business}, {website} */
+    messageTemplate: string;
+    websiteSuffix: string;
+  };
+  footer: {
+    rights: string;
+    builtWith: string;
+  };
+}

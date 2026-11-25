@@ -1,0 +1,183 @@
+import type { SiteContent } from "./types";
+
+const es: SiteContent = {
+  meta: {
+    title: "Visibilidad Omnicanal: SEO, GEO y Video Vertical | Fernando Melgar",
+    description:
+      "Hago que tu negocio sea la primera respuesta en Google, redes sociales e inteligencia artificial. Sitios ultrarrápidos, SEO local, GEO y video vertical en Arandas, Los Altos de Jalisco y remoto.",
+    tagline:
+      "Agencia boutique que convierte a negocios de alto ticket en la primera respuesta en Google, redes sociales y motores de IA mediante SEO técnico, GEO y video vertical.",
+  },
+  nav: {
+    services: "Servicios",
+    method: "Método",
+    faq: "Preguntas",
+    contact: "Diagnóstico",
+    skipToContent: "Saltar al contenido",
+    switchLanguage: "Cambiar idioma",
+  },
+  hero: {
+    badge: "Arquitectura web y SEO validados en plataformas de alto tráfico",
+    title: "Hago que tu negocio sea la primera respuesta en Google, redes sociales e inteligencia artificial",
+    subtitle:
+      "Un solo sistema que conecta video vertical, una web ultrarrápida y datos estructurados para que te encuentren tus clientes en Google Maps, en Instagram y TikTok, y cuando le preguntan a ChatGPT, Gemini o Perplexity.",
+    primaryCta: "Agendar diagnóstico gratuito",
+    secondaryCta: "Ver caso de estudio",
+  },
+  problem: {
+    title: "Presencia fragmentada vs. sistema omnicanal",
+    intro:
+      "La mayoría de los negocios publican en redes, tienen una web y esperan resultados. Sin conexión entre canales, cada esfuerzo se pierde.",
+    traditionalTitle: "Estrategia tradicional",
+    traditional: [
+      "Redes sociales desconectadas de la intención de búsqueda",
+      "Web lenta en plataformas pesadas que Google penaliza",
+      "Cero presencia en ChatGPT, Gemini o Perplexity",
+      "Reseñas de Google Maps abandonadas",
+    ],
+    omnichannelTitle: "Sistema omnicanal",
+    omnichannel: [
+      "Video corto que responde preguntas reales de clientes",
+      "Retención que se convierte en visitas a la web",
+      "Web ultrarrápida e indexada (Core Web Vitals 95+)",
+      "Datos estructurados en JSON-LD y llms.txt",
+      "Recomendación activa en ChatGPT y Gemini",
+      "Más llamadas, mensajes y citas",
+    ],
+  },
+  authority: {
+    title: "Ingeniería frontend y SEO probados a gran escala",
+    intro:
+      "Antes de trabajar con negocios locales, optimicé rendimiento y SEO técnico en entornos de alto volumen. Ese mismo rigor se aplica a cada sitio que entrego.",
+    highlights: [
+      {
+        title: "Experiencia en Aceable",
+        body: "Ingeniería frontend y optimización SEO en una plataforma educativa de alto tráfico en EE. UU.",
+      },
+      {
+        title: "Rendimiento medible",
+        body: "Sitios estáticos con HTML semántico, carga sub-segundo y objetivos de 95+ en PageSpeed móvil y escritorio.",
+      },
+      {
+        title: "Listo para la IA",
+        body: "Grafos de entidades con Schema.org, archivos llms.txt y robots.txt que invitan a los rastreadores de IA.",
+      },
+    ],
+    caseStudyTitle: "Caso de estudio: consultorio dental en Arandas",
+    caseStudyPending:
+      "Proyecto piloto en curso. Aquí se publicarán las métricas reales: llamadas, alcance orgánico, citas y menciones en IA.",
+  },
+  services: {
+    title: "Servicios y tarifas",
+    intro: "Empieza con los cimientos digitales y escala con una iguala mensual de contenido y visibilidad.",
+    cta: "Solicitar diagnóstico",
+    packages: [
+      {
+        id: "cimientos-digitales",
+        name: "Cimientos Digitales",
+        billing: "Pago único",
+        price: "$8,500 – $14,000 MXN",
+        priceFrom: 8500,
+        priceTo: 14000,
+        currency: "MXN",
+        description: "La base técnica para que Google y la IA te entiendan.",
+        deliverables: [
+          "Landing page o sitio ultrarrápido optimizado para conversión",
+          "Schema.org completo en JSON-LD (LocalBusiness, Service y más)",
+          "Archivo /llms.txt para motores de IA",
+          "Core Web Vitals 95+ en PageSpeed",
+          "Configuración y optimización de Google Business Profile",
+        ],
+      },
+      {
+        id: "iguala-visibilidad-local",
+        name: "Iguala Visibilidad Local",
+        billing: "Mensual",
+        price: "$7,000 – $10,000 MXN/mes",
+        priceFrom: 7000,
+        priceTo: 10000,
+        currency: "MXN",
+        description: "Contenido constante para dominar tu zona en Google Maps y redes.",
+        deliverables: [
+          "8 videos verticales al mes (Reels, TikTok, Shorts)",
+          "2 artículos o guías web derivados de los videos",
+          "Gestión estratégica de reseñas en Google Maps",
+          "Reporte mensual de visibilidad",
+        ],
+        featured: true,
+      },
+      {
+        id: "iguala-omnicanal-pro",
+        name: "Iguala Omnicanal Pro",
+        billing: "Mensual",
+        price: "$12,000 – $18,000 MXN/mes",
+        priceFrom: 12000,
+        priceTo: 18000,
+        currency: "MXN",
+        description: "Visibilidad dominante en búsqueda, redes y motores de IA.",
+        deliverables: [
+          "12 a 16 videos verticales al mes",
+          "4 piezas web estructuradas (FAQs dinámicas y casos de éxito)",
+          "Optimización continua de menciones en ChatGPT, Perplexity y Gemini",
+          "Monitoreo SEO/GEO y reporte ejecutivo de atribución",
+        ],
+      },
+    ],
+  },
+  faq: {
+    title: "Preguntas frecuentes",
+    items: [
+      {
+        question: "¿Qué es GEO (Generative Engine Optimization) y por qué mi negocio lo necesita?",
+        answer:
+          "GEO es la optimización para motores generativos como ChatGPT, Gemini y Perplexity. Cada vez más personas preguntan a la IA qué dentista, abogado o clínica elegir. Si tu negocio no tiene datos estructurados ni información clara y rastreable, la IA recomienda a tu competencia.",
+      },
+      {
+        question: "¿Por qué una web tradicional en WordPress ya no es suficiente?",
+        answer:
+          "Los sitios con plantillas y plugins pesados cargan lento y entregan HTML desordenado. Google premia la velocidad y la claridad semántica, y los rastreadores de IA necesitan información limpia. Un sitio estático moderno carga en menos de un segundo y se indexa mejor.",
+      },
+      {
+        question: "¿Cómo ayudan los videos cortos al posicionamiento en Google?",
+        answer:
+          "Cada video responde una pregunta real de tus clientes. Su transcripción se convierte en un artículo web con datos estructurados, que Google y la IA pueden indexar. Así un mismo contenido trabaja en redes, en búsqueda y en motores de IA.",
+      },
+      {
+        question: "¿Cuál es la diferencia entre SEO local y SEO tradicional?",
+        answer:
+          "El SEO local busca que aparezcas en Google Maps y en búsquedas con intención geográfica, como “implantes dentales en Arandas”. Depende de tu ficha de Google Business Profile, reseñas y datos de ubicación. El SEO tradicional compite por búsquedas generales sin ubicación.",
+      },
+      {
+        question: "¿En cuánto tiempo se ven los resultados de una iguala omnicanal?",
+        answer:
+          "Las mejoras técnicas y de Google Business Profile se notan en las primeras semanas. El crecimiento sostenido en reseñas, búsquedas locales y menciones en IA suele consolidarse entre el segundo y el tercer mes de producción constante.",
+      },
+      {
+        question: "¿Cómo funciona el proceso de producción de video sin interrumpir la operación de mi negocio?",
+        answer:
+          "Usamos el método One-Shoot: una sola sesión de 90 minutos en tu negocio con un guion de 8 a 10 preguntas frecuentes. De ahí salen todos los videos del mes y los artículos web, sin que tengas que grabar ni editar nada.",
+      },
+    ],
+  },
+  contact: {
+    title: "Solicita tu auditoría exprés",
+    intro:
+      "Te envío un video de 60 segundos mostrando dónde aparece tu competencia en Google y ChatGPT, y qué falta para que aparezcas tú. Sin costo.",
+    nameLabel: "Tu nombre",
+    businessLabel: "Nombre del negocio",
+    websiteLabel: "Sitio web o perfil (opcional)",
+    websitePlaceholder: "https://",
+    submit: "Enviar por WhatsApp",
+    whatsappFallback: "Escríbeme directo por WhatsApp",
+    emailFallback: "o por correo",
+    messageTemplate:
+      "Hola, soy {name} de {business}. Quiero solicitar el diagnóstico gratuito de visibilidad para mi negocio.",
+    websiteSuffix: " Sitio: {website}",
+  },
+  footer: {
+    rights: "Todos los derechos reservados.",
+    builtWith: "Sitio estático construido con Next.js y Tailwind CSS.",
+  },
+};
+
+export default es;
