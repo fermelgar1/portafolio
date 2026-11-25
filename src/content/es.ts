@@ -51,16 +51,16 @@ const es: SiteContent = {
       "Antes de trabajar con negocios locales, optimicé rendimiento y SEO técnico en entornos de alto volumen. Ese mismo rigor se aplica a cada sitio que entrego.",
     highlights: [
       {
-        title: "Experiencia en el extranjero",
-        body: "Ingeniería frontend y optimización SEO en una plataforma educativa de alto tráfico en EE. UU.",
+        title: "4+ años en EE. UU.",
+        body: "Ingeniería web y SEO técnico (2022–2026) para un grupo de educación en línea en EE. UU.: más de 670 pull requests integrados en 6 repositorios y 9 marcas, con Angular SSR, WordPress, Laravel y Craft CMS.",
+      },
+      {
+        title: "SEO técnico y datos estructurados",
+        body: "Auditoría de 700 URLs y plantilla de Schema.org para 211 páginas de producto, validada con 71 pruebas automáticas y 0 errores en Rich Results Test. Sitemaps automatizados para 11 sitios y videos con transcripción legible por IA.",
       },
       {
         title: "Rendimiento medible",
-        body: "Sitios estáticos con HTML semántico, carga sub-segundo y objetivos de 95+ en PageSpeed móvil y escritorio.",
-      },
-      {
-        title: "Listo para la IA",
-        body: "Grafos de entidades con Schema.org, archivos llms.txt y robots.txt que invitan a los rastreadores de IA.",
+        body: "Mejoras de Core Web Vitals medidas con Lighthouse y Playwright: imagen principal de 173 KB a 80 KB, corrección del salto de diseño (CLS) del encabezado en páginas SSR y 166 páginas sacadas de quirks mode tras rastrear 665 URLs.",
       },
     ],
     caseStudyTitle: "Caso de estudio: consultorio dental en Arandas",

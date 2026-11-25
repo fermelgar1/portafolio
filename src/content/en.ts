@@ -51,16 +51,16 @@ const en: SiteContent = {
       "Before working with local businesses, I optimized performance and technical SEO in high-volume environments. The same rigor goes into every site I ship.",
     highlights: [
       {
-        title: "Experience at Aceable",
-        body: "Frontend engineering and SEO optimization on a high-traffic US education platform.",
+        title: "4+ years in the US",
+        body: "Web engineering and technical SEO (2022–2026) for a US online education group: 670+ merged pull requests across 6 repositories and 9 brands, using Angular SSR, WordPress, Laravel and Craft CMS.",
+      },
+      {
+        title: "Technical SEO and structured data",
+        body: "Audit of 700 URLs and a Schema.org template for 211 product pages, validated by 71 automated tests with 0 errors in Rich Results Test. Automated sitemaps for 11 sites and videos with AI-readable transcripts.",
       },
       {
         title: "Measurable performance",
-        body: "Static sites with semantic HTML, sub-second loads and 95+ PageSpeed targets on mobile and desktop.",
-      },
-      {
-        title: "AI-ready",
-        body: "Schema.org entity graphs, llms.txt files and robots.txt rules that welcome AI crawlers.",
+        body: "Core Web Vitals fixes measured with Lighthouse and Playwright: hero image cut from 173 KB to 80 KB, header layout shift (CLS) removed on SSR pages, and 166 pages taken out of quirks mode after crawling 665 URLs.",
       },
     ],
     caseStudyTitle: "Case study: dental clinic in Arandas, Mexico",
