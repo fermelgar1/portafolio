@@ -51,7 +51,7 @@ const es: SiteContent = {
       "Antes de trabajar con negocios locales, optimicé rendimiento y SEO técnico en entornos de alto volumen. Ese mismo rigor se aplica a cada sitio que entrego.",
     highlights: [
       {
-        title: "Experiencia en Aceable",
+        title: "Experiencia en el extranjero",
         body: "Ingeniería frontend y optimización SEO en una plataforma educativa de alto tráfico en EE. UU.",
       },
       {
