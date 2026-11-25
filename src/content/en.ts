@@ -168,6 +168,8 @@ const en: SiteContent = {
     websiteLabel: "Website or profile (optional)",
     websitePlaceholder: "https://",
     submit: "Send via WhatsApp",
+    submitEmail: "Send via email",
+    emailDirect: "Or email me directly at",
     whatsappFallback: "Message me directly on WhatsApp",
     emailFallback: "or by email",
     messageTemplate:

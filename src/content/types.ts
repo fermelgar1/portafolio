@@ -75,6 +75,10 @@ export interface SiteContent {
     websiteLabel: string;
     websitePlaceholder: string;
     submit: string;
+    /** Botón cuando no hay WhatsApp configurado (envío por correo). */
+    submitEmail: string;
+    /** Texto previo al email cuando no hay WhatsApp. */
+    emailDirect: string;
     whatsappFallback: string;
     emailFallback: string;
     /** Placeholders: {name}, {business}, {website} */

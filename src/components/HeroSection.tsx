@@ -1,5 +1,5 @@
 import type { SiteContent } from "@/content";
-import { whatsappHref, type Locale } from "@/config/site.config";
+import { contactHref, type Locale } from "@/config/site.config";
 
 export function HeroSection({ locale, content }: { locale: Locale; content: SiteContent }) {
   const { hero } = content;
@@ -23,7 +23,7 @@ export function HeroSection({ locale, content }: { locale: Locale; content: Site
         <p className="mx-auto mt-6 max-w-2xl text-lg text-pretty text-ink-muted sm:text-xl">{hero.subtitle}</p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href={whatsappHref(locale)}
+            href={contactHref(locale)}
             rel="noopener"
             target="_blank"
             className="w-full rounded-lg bg-brand px-6 py-3.5 font-semibold text-brand-ink shadow-lg shadow-brand/25 transition-opacity hover:opacity-90 sm:w-auto"

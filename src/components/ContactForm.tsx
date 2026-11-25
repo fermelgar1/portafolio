@@ -3,7 +3,9 @@
 import type { FormEvent } from "react";
 
 interface ContactFormProps {
+  /** Vacío = se envía por correo. */
   whatsapp: string;
+  email: string;
   messageTemplate: string;
   websiteSuffix: string;
   labels: { name: string; business: string; website: string; websitePlaceholder: string; submit: string };
@@ -11,9 +13,9 @@ interface ContactFormProps {
 
 /**
  * Formulario sin backend (compatible con export estático): compone el mensaje y abre
- * WhatsApp. Para usar un servicio de formularios, cambia `onSubmit` por un POST.
+ * WhatsApp (o el cliente de correo si no hay número). Para usar un servicio de formularios, cambia `onSubmit` por un POST.
  */
-export function ContactForm({ whatsapp, messageTemplate, websiteSuffix, labels }: ContactFormProps) {
+export function ContactForm({ whatsapp, email, messageTemplate, websiteSuffix, labels }: ContactFormProps) {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -25,7 +27,9 @@ export function ContactForm({ whatsapp, messageTemplate, websiteSuffix, labels }
         .replace("{website}", value("website"));
 
     const message = fill(messageTemplate) + (value("website") ? fill(websiteSuffix) : "");
-    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    const text = encodeURIComponent(message);
+    if (whatsapp) window.open(`https://wa.me/${whatsapp}?text=${text}`, "_blank", "noopener");
+    else window.location.href = `mailto:${email}?body=${text}`;
   }
 
   const field =
