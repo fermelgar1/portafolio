@@ -25,6 +25,23 @@ Next.js 16 App Router con `output: "export"` (SSG puro, sin servidor) + Tailwind
 - No inventar métricas ni datos del negocio; dejar `TODO`.
 - Mínimo JS en cliente (p. ej. acordeón con `<details>`).
 
+## Eficiencia de tokens (obligatorio)
+- **Agentes/subagentes: NO usar** salvo que el usuario lo pida. El repo es pequeño; buscar con `grep`/`find` directo. Si se pide uno, usar `model: haiku` para búsquedas y darle un prompt cerrado con el formato de respuesta esperado.
+- **Leer lo mínimo:** `grep -n` antes de `Read`; usar `offset/limit` en archivos largos; no releer un archivo tras editarlo; no leer `es.ts` y `en.ts` completos si basta uno (misma forma, ver `types.ts`).
+- **No leer:** `node_modules` (salvo `grep` puntual en `node_modules/next/dist/docs/` ante dudas de API), `out/`, `.next/`, `package-lock.json`, el Google Doc del plan (su alcance ya está en los issues).
+- **Salidas de comandos recortadas:** `npm run build 2>&1 | tail -15`, `npm run lint 2>&1 | tail -5`, `git log --oneline -5`. Nunca volcar HTML de `out/`; usar `grep -c`/`grep -o`.
+- **Paralelizar** llamadas independientes en un solo turno; agrupar ediciones mecánicas en un solo comando.
+- **No re-verificar** lo ya establecido: la cuenta `fermelgar1` y las credenciales están configuradas en `.git/config` (solo revisar si un push falla).
+- **Preguntar solo si bloquea**; si hay un default razonable, aplicarlo y mencionarlo.
+- **Respuestas cortas:** qué cambió, resultado de lint/build y siguiente paso. Sin repetir código en el chat.
+- Al terminar un issue, sugerir `/clear` antes del siguiente.
+
+## Hechos de Next 16 ya verificados (no re-investigar)
+- `PageProps<"/[lang]">` y `LayoutProps<...>` son globales (no importar). `params` es Promise.
+- Route handlers y `robots.ts`/`sitemap.ts` necesitan `export const dynamic = "force-static"` con export estático.
+- Múltiples root layouts (`[lang]` y `(root)`) funcionan. `metadata.other` no genera `http-equiv`; usar `<meta httpEquiv>` en JSX.
+- Tailwind v4 entra vía loader `@tailwindcss/turbopack` en `next.config.ts` (no hay postcss.config).
+
 ## Flujo de trabajo
 - Trabajo por issues de GitHub, uno por sesión, gastando los mínimos tokens: `gh issue view N`, leer solo los archivos necesarios.
 - Rama `issue-N-slug`; commit con `Closes #N`; correr `npm run lint && npm run build` antes de commit.
