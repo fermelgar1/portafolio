@@ -2,9 +2,9 @@ import type { SiteContent } from "./types";
 
 const es: SiteContent = {
   meta: {
-    title: "Visibilidad Omnicanal: SEO, GEO y Video Vertical | Fernando Melgar",
+    title: "Página web para tu negocio y aparecer en Google · Arandas",
     description:
-      "Hago que tu negocio sea la primera respuesta en Google, redes sociales e inteligencia artificial. Sitios ultrarrápidos, SEO local, GEO y video vertical en Arandas, Los Altos de Jalisco y remoto.",
+      "¿Tu negocio no aparece en Google Maps ni lo recomienda ChatGPT? Página web rápida, ficha de Google y videos para conseguir más clientes en Arandas.",
     tagline:
       "Agencia boutique que convierte a negocios de alto ticket en la primera respuesta en Google, redes sociales y motores de IA mediante SEO técnico, GEO y video vertical.",
   },
@@ -18,24 +18,24 @@ const es: SiteContent = {
   },
   hero: {
     badge: "Arquitectura web y SEO validados en plataformas de alto tráfico",
-    title: "Hago que tu negocio sea la primera respuesta en Google, redes sociales e inteligencia artificial",
+    title: "Haz que tus clientes te encuentren en Google, Google Maps y ChatGPT",
     subtitle:
       "Un solo sistema que conecta video vertical, una web ultrarrápida y datos estructurados para que te encuentren tus clientes en Google Maps, en Instagram y TikTok, y cuando le preguntan a ChatGPT, Gemini o Perplexity.",
     primaryCta: "Agendar diagnóstico gratuito",
     secondaryCta: "Ver caso de estudio",
   },
   problem: {
-    title: "Presencia fragmentada vs. sistema omnicanal",
+    title: "¿Por qué tu negocio no aparece en Google aunque publiques en redes?",
     intro:
       "La mayoría de los negocios publican en redes, tienen una web y esperan resultados. Sin conexión entre canales, cada esfuerzo se pierde.",
-    traditionalTitle: "Estrategia tradicional",
+    traditionalTitle: "Lo que hace la mayoría",
     traditional: [
       "Redes sociales desconectadas de la intención de búsqueda",
       "Web lenta en plataformas pesadas que Google penaliza",
       "Cero presencia en ChatGPT, Gemini o Perplexity",
       "Reseñas de Google Maps abandonadas",
     ],
-    omnichannelTitle: "Sistema omnicanal",
+    omnichannelTitle: "Lo que hago yo: todo conectado",
     omnichannel: [
       "Video corto que responde preguntas reales de clientes",
       "Retención que se convierte en visitas a la web",
@@ -46,7 +46,7 @@ const es: SiteContent = {
     ],
   },
   authority: {
-    title: "Ingeniería frontend y SEO probados a gran escala",
+    title: "Experiencia real haciendo páginas web que Google encuentra",
     intro:
       "Antes de trabajar con negocios locales, optimicé rendimiento y SEO técnico en entornos de alto volumen. Ese mismo rigor se aplica a cada sitio que entrego.",
     highlights: [
@@ -68,13 +68,13 @@ const es: SiteContent = {
       "Proyecto piloto en curso. Aquí se publicarán las métricas reales: llamadas, alcance orgánico, citas y menciones en IA.",
   },
   services: {
-    title: "Servicios y tarifas",
-    intro: "Empieza con los cimientos digitales y escala con una iguala mensual de contenido y visibilidad.",
+    title: "Precios: página web, Google Maps y videos para tu negocio",
+    intro: "Empieza con tu página web y tu ficha de Google, y escala con una iguala mensual de contenido y visibilidad.",
     cta: "Solicitar diagnóstico",
     packages: [
       {
         id: "cimientos-digitales",
-        name: "Cimientos Digitales",
+        name: "Página web + ficha de Google Maps",
         billing: "Pago único",
         price: "$8,500 – $14,000 MXN",
         priceFrom: 8500,
@@ -91,7 +91,7 @@ const es: SiteContent = {
       },
       {
         id: "iguala-visibilidad-local",
-        name: "Iguala Visibilidad Local",
+        name: "Plan mensual: Google Maps y videos",
         billing: "Mensual",
         price: "$7,000 – $10,000 MXN/mes",
         priceFrom: 7000,
@@ -108,7 +108,7 @@ const es: SiteContent = {
       },
       {
         id: "iguala-omnicanal-pro",
-        name: "Iguala Omnicanal Pro",
+        name: "Plan mensual completo: Google, redes y ChatGPT",
         billing: "Mensual",
         price: "$12,000 – $18,000 MXN/mes",
         priceFrom: 12000,
@@ -128,39 +128,44 @@ const es: SiteContent = {
     title: "Preguntas frecuentes",
     items: [
       {
-        question: "¿Qué es GEO (Generative Engine Optimization) y por qué mi negocio lo necesita?",
+        question: "¿Cómo hago que ChatGPT recomiende mi negocio?",
         answer:
-          "GEO es la optimización para motores generativos como ChatGPT, Gemini y Perplexity. Cada vez más personas preguntan a la IA qué dentista, abogado o clínica elegir. Si tu negocio no tiene datos estructurados ni información clara y rastreable, la IA recomienda a tu competencia.",
+          "Con GEO (Generative Engine Optimization), la optimización para motores generativos como ChatGPT, Gemini y Perplexity. Cada vez más personas preguntan a la IA qué dentista, abogado o clínica elegir. Si tu negocio no tiene datos estructurados ni información clara y rastreable, la IA recomienda a tu competencia.",
       },
       {
-        question: "¿Por qué una web tradicional en WordPress ya no es suficiente?",
+        question: "¿Por qué mi página web carga lento y no aparece en Google?",
         answer:
           "Los sitios con plantillas y plugins pesados cargan lento y entregan HTML desordenado. Google premia la velocidad y la claridad semántica, y los rastreadores de IA necesitan información limpia. Un sitio estático moderno carga en menos de un segundo y se indexa mejor.",
       },
       {
-        question: "¿Cómo ayudan los videos cortos al posicionamiento en Google?",
+        question: "¿Los Reels y videos de TikTok sirven para aparecer en Google?",
         answer:
           "Cada video responde una pregunta real de tus clientes. Su transcripción se convierte en un artículo web con datos estructurados, que Google y la IA pueden indexar. Así un mismo contenido trabaja en redes, en búsqueda y en motores de IA.",
       },
       {
-        question: "¿Cuál es la diferencia entre SEO local y SEO tradicional?",
+        question: "¿Cómo hago que mi negocio aparezca primero en Google Maps?",
         answer:
-          "El SEO local busca que aparezcas en Google Maps y en búsquedas con intención geográfica, como “implantes dentales en Arandas”. Depende de tu ficha de Google Business Profile, reseñas y datos de ubicación. El SEO tradicional compite por búsquedas generales sin ubicación.",
+          "Con SEO local, que busca que aparezcas en Google Maps y en búsquedas con intención geográfica, como “implantes dentales en Arandas”. Depende de tu ficha de Google Business Profile, reseñas y datos de ubicación. El SEO tradicional compite por búsquedas generales sin ubicación.",
       },
       {
-        question: "¿En cuánto tiempo se ven los resultados de una iguala omnicanal?",
+        question: "¿Cuánto tiempo tarda mi negocio en aparecer en Google?",
         answer:
           "Las mejoras técnicas y de Google Business Profile se notan en las primeras semanas. El crecimiento sostenido en reseñas, búsquedas locales y menciones en IA suele consolidarse entre el segundo y el tercer mes de producción constante.",
       },
       {
-        question: "¿Cómo funciona el proceso de producción de video sin interrumpir la operación de mi negocio?",
+        question: "¿Tengo que grabar o editar los videos yo?",
         answer:
-          "Usamos el método One-Shoot: una sola sesión de 90 minutos en tu negocio con un guion de 8 a 10 preguntas frecuentes. De ahí salen todos los videos del mes y los artículos web, sin que tengas que grabar ni editar nada.",
+          "No. Usamos el método One-Shoot: una sola sesión de 90 minutos en tu negocio con un guion de 8 a 10 preguntas frecuentes. De ahí salen todos los videos del mes y los artículos web, sin que tengas que grabar ni editar nada.",
+      },
+      {
+        question: "¿Cuánto cuesta una página web para mi negocio en México?",
+        answer:
+          "La página web con ficha de Google Maps es un pago único de $8,500 a $14,000 MXN. Los planes mensuales de videos y visibilidad van de $7,000 a $18,000 MXN al mes. El precio exacto lo defino después del diagnóstico gratuito.",
       },
     ],
   },
   contact: {
-    title: "Solicita tu auditoría exprés",
+    title: "Diagnóstico gratis: ¿dónde aparece hoy tu negocio?",
     intro:
       "Te envío un video de 60 segundos mostrando dónde aparece tu competencia en Google y ChatGPT, y qué falta para que aparezcas tú. Sin costo.",
     nameLabel: "Tu nombre",
