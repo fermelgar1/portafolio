@@ -66,7 +66,7 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/fermelgar1/",
     tiktok: "", // TODO
     youtube: "", // TODO
-    upwork: "", // TODO (Fase 5)
+    upwork: "https://www.upwork.com/freelancers/~01419f442ff8821603",
   },
 
   /** Rutas indexables (sin prefijo de idioma). Alimenta sitemap.xml y llms.txt. */
