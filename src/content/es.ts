@@ -183,7 +183,59 @@ const es: SiteContent = {
   },
   footer: {
     rights: "Todos los derechos reservados.",
-    builtWith: "Sitio estático construido con Next.js y Tailwind CSS.",
+  },
+  brandManual: {
+    metaTitle: "Manual de marca · Fernando Melgar",
+    metaDescription: "Logo, colores, tipografía y reglas de uso de la marca Fernando Melgar.",
+    title: "Manual de marca",
+    intro: "Reglas mínimas para que el logo, los colores y la tipografía se vean igual en el sitio, en redes y en papel.",
+    backHome: "Volver al inicio",
+    logo: {
+      title: "Logo",
+      intro: "Isotipo FM con el punto acento (el “aquí estás” de la promesa). Se usa en tres versiones.",
+      full: "Completo: isotipo + nombre. Uso principal (encabezado, documentos).",
+      mark: "Isotipo: favicon, avatar y espacios pequeños.",
+      mono: "Una tinta: fondos de color, sellos, impresión a un color.",
+    },
+    clearSpace: {
+      title: "Área de respeto y tamaño mínimo",
+      text: "Deja alrededor del isotipo un margen libre de al menos ¼ de su lado. Nada de texto ni bordes dentro de esa zona.",
+      minSize: "Tamaño mínimo: 16 px en pantalla, 8 mm impreso.",
+    },
+    usage: {
+      title: "Usos correctos e incorrectos",
+      dosTitle: "Sí",
+      dos: [
+        "Usar los archivos generados por el script de marca, sin redibujar.",
+        "Isotipo a color sobre fondos claros (blanco hueso o crema).",
+        "Versión una tinta en negro tinta o blanco cuando el fondo es de color o fotografía.",
+      ],
+      dontsTitle: "No",
+      donts: [
+        "Deformar, rotar o cambiar la proporción.",
+        "Cambiar los colores o quitar el punto acento.",
+        "Aplicar sombras, degradados o contornos.",
+        "Poner el isotipo a color sobre fondos terracota u oscuros sin contraste.",
+      ],
+    },
+    colors: {
+      title: "Colores",
+      intro: "Salen de theme.config.ts: cambiar ahí actualiza sitio, favicon e imágenes. El terracota es solo para llamadas a la acción y el logo.",
+    },
+    type: {
+      title: "Tipografía",
+      display: "Bricolage Grotesque 700 — títulos (h1, h2) y nombre en el logo.",
+      body: "Geist — texto corrido, botones y formularios.",
+      sample: "Te acerco a tus clientes donde te buscan.",
+    },
+    icons: {
+      title: "Iconografía",
+      text: "Lucide (licencia ISC) como SVG inline: trazo de 2 px, esquinas redondeadas y color heredado del texto. Sin librerías JS.",
+    },
+    downloads: {
+      title: "Archivos",
+      intro: "Se generan con npm run brand. Para la firma de correo enlaza la imagen pública (no la adjuntes).",
+    },
   },
 };
 

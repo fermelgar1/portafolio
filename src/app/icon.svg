@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="14" fill="#b84a27"/>
-<text x="31" y="43" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="29" letter-spacing="-1.5" fill="#fff">FM</text>
-<circle cx="51" cy="51" r="4.5" fill="#ffcbbb"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="14" fill="#b84a27"/><path d="M10 15h20v7H17v4h11v7H17v10h-7zM32 43V15h7.5L44 27l4.5-12H56v28h-7V29l-3 8h-4l-3-8v14z" fill="#ffffff"/><circle cx="50.5" cy="51.5" r="4" fill="#ffcbbb"/></svg>

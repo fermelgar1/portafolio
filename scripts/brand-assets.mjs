@@ -10,13 +10,19 @@
  *   src/app/apple-icon.png  180 px (iOS, pantalla de inicio)
  *   public/og-image.png     1200x630 ES
  *   public/og-image-en.png  1200x630 EN
+ *   public/brand/logo.svg, logo-mono.svg   isotipo a color / una tinta (descargas, imprenta)
+ *   public/brand/avatar.png                800x800 (redes; seguro para recorte circular)
+ *   public/brand/banner-linkedin.png       1584x396
+ *   public/brand/banner-upwork.png         1000x750 (portada de portafolio/Project Catalog)
+ *   public/brand/email-signature.png       600x160 (mostrar a 300x80; URL pública para la firma)
  *
- * Los colores salen de src/config/theme.config.ts (Node ≥22.18 importa .ts).
- * Para el Sitio B: cambiar theme.config.ts, editar OG/monograma abajo y volver a correr.
+ * Colores: src/config/theme.config.ts · Geometría del logo: src/config/logo.config.ts
+ * (Node ≥22.18 importa .ts). Para el Sitio B: cambiar esos dos configs y los textos de abajo.
  */
-import { writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 import { themeConfig } from "../src/config/theme.config.ts";
+import { logoConfig, tilePath, dotPath } from "../src/config/logo.config.ts";
 
 const { colors, brandScale } = themeConfig;
 const BRAND = {
@@ -28,8 +34,8 @@ const BRAND = {
   brand: colors.brand,
   brandDark: brandScale[800],
   accent: colors.accent,
+  brandInk: colors.brandInk,
   dot: brandScale[200],
-  monogram: "FM",
 };
 
 const OG = {
@@ -47,16 +53,53 @@ const OG = {
   },
 };
 
+/** Textos de banners y firma (EN: Upwork y LinkedIn se leen en EE. UU.). */
+const SOCIAL = {
+  promise: "Te acerco a tus clientes donde te buscan.",
+  promiseEn: "Websites and Google for local businesses",
+  signatureRole: "Páginas web y Google para negocios",
+};
+
 const FONT = "Helvetica Neue, Helvetica, Arial, sans-serif";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-/** Monograma (viewBox 64): cuadrado redondeado de color de marca + iniciales + punto acento. */
-const iconBody = `<rect width="64" height="64" rx="14" fill="${BRAND.brand}"/>
-<text x="31" y="43" text-anchor="middle" font-family="${FONT}" font-weight="700" font-size="29" letter-spacing="-1.5" fill="#fff">${BRAND.monogram}</text>
-<circle cx="51" cy="51" r="4.5" fill="${BRAND.dot}"/>`;
+const { tile, letters, dot } = logoConfig;
 
-const iconSvg = (size = 64) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">${iconBody}</svg>`;
+/** Isotipo (rejilla 64): mismo dibujo que <Logo variant="mark" />. */
+const iconBody = `<rect width="${tile.size}" height="${tile.size}" rx="${tile.radius}" fill="${BRAND.brand}"/><path d="${letters}" fill="${BRAND.brandInk}"/><circle cx="${dot.cx}" cy="${dot.cy}" r="${dot.r}" fill="${BRAND.dot}"/>`;
+/** Versión una tinta: letras y punto calados. */
+const monoBody = (fill) => `<path fill-rule="evenodd" fill="${fill}" d="${tilePath}${letters}${dotPath}"/>`;
+
+const iconSvg = (size = 64, body = iconBody) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${logoConfig.viewBox}" width="${size}" height="${size}">${body}</svg>`;
+
+/** Isotipo colocado en (x, y) con lado `size`. */
+const markAt = (x, y, size, body = iconBody) =>
+  `<g transform="translate(${x} ${y}) scale(${size / tile.size})">${body}</g>`;
+
+/** Avatar: fondo de marca a sangre, iniciales al centro (cabe en círculo), sin esquinas. */
+function avatarSvg() {
+  const S = 800;
+  const scale = (S * 0.55) / 46; // letras (46 u de ancho) al 55 % del lado
+  // Centro óptico de letras + punto en la rejilla 64: (33, 33).
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">
+<rect width="${S}" height="${S}" fill="${BRAND.brand}"/>
+<g transform="translate(${S / 2} ${S / 2}) scale(${scale}) translate(-33 -33)"><path d="${letters}" fill="${BRAND.brandInk}"/>
+<circle cx="${dot.cx}" cy="${dot.cy}" r="${dot.r}" fill="${BRAND.dot}"/></g></svg>`;
+}
+
+function bannerSvg(w, h, { title, subtitle, markSize, pad }) {
+  const textX = pad + markSize + markSize * 0.35;
+  const cy = h / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+<rect width="${w}" height="${h}" fill="${BRAND.surface}"/>
+<rect x="0" y="${h - 10}" width="${w}" height="10" fill="${BRAND.brand}"/>
+${markAt(pad, cy - markSize / 2, markSize)}
+<g font-family="${FONT}">
+<text x="${textX}" y="${cy - markSize * 0.06}" font-size="${markSize * 0.42}" font-weight="700" fill="${BRAND.ink}">${esc(title)}</text>
+<text x="${textX}" y="${cy + markSize * 0.36}" font-size="${markSize * 0.22}" font-weight="600" fill="${BRAND.accent}">${esc(subtitle)}</text>
+</g></svg>`;
+}
 
 function ogSvg(t) {
   const lines = t.lines
@@ -98,7 +141,20 @@ async function ico(sizes) {
   return Buffer.concat([header, ...pngs]);
 }
 
+await mkdir("public/brand", { recursive: true });
 await Promise.all([
+  writeFile("public/brand/logo.svg", iconSvg(256)),
+  writeFile("public/brand/logo-mono.svg", iconSvg(256, monoBody(BRAND.ink))),
+  sharp(Buffer.from(avatarSvg())).png({ compressionLevel: 9 }).toFile("public/brand/avatar.png"),
+  sharp(Buffer.from(bannerSvg(1584, 396, { title: OG.es.name, subtitle: SOCIAL.promise, markSize: 150, pad: 568 })))
+    .png({ compressionLevel: 9 })
+    .toFile("public/brand/banner-linkedin.png"),
+  sharp(Buffer.from(bannerSvg(1000, 750, { title: OG.en.name, subtitle: SOCIAL.promiseEn, markSize: 140, pad: 60 })))
+    .png({ compressionLevel: 9 })
+    .toFile("public/brand/banner-upwork.png"),
+  sharp(Buffer.from(bannerSvg(600, 160, { title: OG.es.name, subtitle: SOCIAL.signatureRole, markSize: 88, pad: 16 }).replace(/<rect x="0" y="150"[^>]*\/>/, "")))
+    .png({ compressionLevel: 9 })
+    .toFile("public/brand/email-signature.png"),
   writeFile("src/app/icon.svg", iconSvg()),
   ico([16, 32, 48]).then((b) => writeFile("src/app/favicon.ico", b)),
   // iOS no respeta transparencia: el icono ya es un cuadrado lleno.

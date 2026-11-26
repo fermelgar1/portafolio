@@ -1,5 +1,6 @@
 import type { SiteContent } from "@/content";
 import { Section } from "./Section";
+import { Icon } from "./Icon";
 
 export function ServicesGrid({ content }: { content: SiteContent }) {
   const { services } = content;
@@ -21,7 +22,7 @@ export function ServicesGrid({ content }: { content: SiteContent }) {
               <ul className="mt-6 flex-1 space-y-3 text-sm">
                 {pkg.deliverables.map((d) => (
                   <li key={d} className="flex gap-3">
-                    <span aria-hidden="true" className="text-positive">✓</span>
+                    <Icon name="check" className="mt-0.5 size-4 text-positive" />
                     {d}
                   </li>
                 ))}

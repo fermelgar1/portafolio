@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { SiteContent } from "@/content";
-import { localeTags, locales, siteConfig, type Locale } from "@/config/site.config";
+import { Logo } from "./Logo";
+import { localeTags, locales, type Locale } from "@/config/site.config";
 
 export function SiteHeader({ locale, content }: { locale: Locale; content: SiteContent }) {
   const other = locales.find((l) => l !== locale) ?? locale;
@@ -19,8 +20,8 @@ export function SiteHeader({ locale, content }: { locale: Locale; content: SiteC
         {content.nav.skipToContent}
       </a>
       <nav aria-label="Principal" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <Link href={`/${locale}/`} className="font-semibold tracking-tight">
-          {siteConfig.name}
+        <Link href={`/${locale}/`} className="text-lg">
+          <Logo variant="full" />
         </Link>
         <ul className="hidden items-center gap-6 text-sm text-ink-muted md:flex">
           {links.map((link) => (

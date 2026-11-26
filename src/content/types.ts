@@ -87,6 +87,20 @@ export interface SiteContent {
   };
   footer: {
     rights: string;
-    builtWith: string;
+  };
+  /** Mini manual de marca en /[lang]/marca (noindex). */
+  brandManual: {
+    metaTitle: string;
+    metaDescription: string;
+    title: string;
+    intro: string;
+    backHome: string;
+    logo: { title: string; intro: string; full: string; mark: string; mono: string };
+    clearSpace: { title: string; text: string; minSize: string };
+    usage: { title: string; dosTitle: string; dos: string[]; dontsTitle: string; donts: string[] };
+    colors: { title: string; intro: string };
+    type: { title: string; display: string; body: string; sample: string };
+    icons: { title: string; text: string };
+    downloads: { title: string; intro: string };
   };
 }
