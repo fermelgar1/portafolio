@@ -3,7 +3,7 @@ import { Bricolage_Grotesque, Geist } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getContent, hasLocale } from "@/content";
-import { absoluteUrl, defaultLocale, localeTags, locales, localizedUrl, siteConfig } from "@/config/site.config";
+import { absoluteUrl, localeTags, locales, routeAlternates, routeUrl, siteConfig } from "@/config/site.config";
 import { themeConfig, themeCssVariables } from "@/config/theme.config";
 
 const sans = Geist({ variable: "--font-sans-family", subsets: ["latin"], display: "swap" });
@@ -32,17 +32,14 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: meta.title,
     description: meta.description,
     alternates: {
-      canonical: localizedUrl(lang),
-      languages: {
-        ...Object.fromEntries(locales.map((l) => [localeTags[l].hreflang, localizedUrl(l)])),
-        "x-default": localizedUrl(defaultLocale),
-      },
+      canonical: routeUrl("home", lang),
+      languages: routeAlternates("home"),
     },
     openGraph: {
       type: "website",
       title: meta.title,
       description: meta.description,
-      url: localizedUrl(lang),
+      url: routeUrl("home", lang),
       siteName: siteConfig.businessName,
       locale: localeTags[lang].og,
       images: [{ url: ogImage, width: 1200, height: 630, alt: siteConfig.businessName }],

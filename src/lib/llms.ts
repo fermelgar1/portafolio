@@ -4,7 +4,7 @@
  */
 
 import { getContent } from "@/content";
-import { absoluteUrl, defaultLocale, locales, localizedUrl, siteConfig } from "@/config/site.config";
+import { absoluteUrl, defaultLocale, locales, routeUrl, siteConfig } from "@/config/site.config";
 
 function essentials() {
   const content = getContent(defaultLocale);
@@ -22,6 +22,10 @@ function essentials() {
     `- Zona de Cobertura: ${siteConfig.areaServed.join(", ")}`,
     `- Contacto Directo: ${contact.email}${contact.whatsapp ? ` / WhatsApp +${contact.whatsapp}` : ""}`,
     `- Idiomas: ${locales.join(", ")}`,
+    "",
+    `**Sobre ${siteConfig.person.name}**`,
+    "",
+    content.about.lead,
   ];
 }
 
@@ -36,7 +40,11 @@ function faqSection(locale = defaultLocale) {
 
 function links() {
   const lines = ["", "## Enlaces Oficiales"];
-  for (const locale of locales) lines.push(`- [Sitio Web (${locale})](${localizedUrl(locale)}): página principal en ${locale}`);
+  for (const locale of locales) {
+    const c = getContent(locale);
+    lines.push(`- [Sitio Web (${locale})](${routeUrl("home", locale)}): página principal en ${locale}`);
+    lines.push(`- [${c.nav.about} (${locale})](${routeUrl("about", locale)}): ${c.about.metaTitle}`);
+  }
   if (siteConfig.caseStudyPath) lines.push(`- [Caso de Estudio](${absoluteUrl(siteConfig.caseStudyPath)}): proyecto documentado`);
   lines.push(`- [Versión extendida](${absoluteUrl("/llms-full.txt")}): servicios, autoridad y FAQ completos en todos los idiomas`);
   return lines;
@@ -61,6 +69,11 @@ export function buildLlmsFullTxt() {
 
     lines.push("", `### ${c.authority.title}`, c.authority.intro);
     lines.push(...c.authority.highlights.map((h) => `- ${h.title}: ${h.body}`));
+
+    lines.push("", `### ${c.about.experienceTitle}`);
+    lines.push(...c.about.experience.map((e) => `- ${e.period}: ${e.role}, ${e.org}. ${e.body}`));
+    lines.push("", `### ${c.about.capabilitiesTitle}`, ...c.about.capabilities.map((x) => `- ${x}`));
+    lines.push("", `### ${c.about.hobbiesTitle}`, ...c.about.hobbies);
 
     lines.push("", `### ${c.faq.title}`);
     for (const faq of c.faq.items) lines.push("", `Q: ${faq.question}`, `A: ${faq.answer}`);

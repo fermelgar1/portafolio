@@ -1,13 +1,13 @@
 /**
  * Generadores de datos estructurados Schema.org (JSON-LD).
  *
- * Sitio A (portafolio): Person + ProfessionalService + WebSite + FAQPage + OfferCatalog.
+ * Sitio A (portafolio): Person + ProfessionalService + WebSite + FAQPage + OfferCatalog + ProfilePage.
  * Sitio B (dental): reemplazar `businessType` por ["Dentist", "MedicalClinic"] y añadir
  * `openingHoursSpecification` y `medicalSpecialty` en `buildBusiness` (ver README).
  */
 
 import type { Faq, SiteContent } from "@/content";
-import { absoluteUrl, localeTags, localizedUrl, siteConfig, type Locale } from "./site.config";
+import { absoluteUrl, localeTags, localizedUrl, routeUrl, siteConfig, type Locale } from "./site.config";
 
 type JsonLd = Record<string, unknown>;
 
@@ -24,25 +24,39 @@ function sameAs() {
   return Object.values(siteConfig.social).filter(Boolean);
 }
 
-function buildPerson(locale: Locale): JsonLd {
+function buildPerson(locale: Locale, content: SiteContent): JsonLd {
+  const { person, location } = siteConfig;
+  const address = {
+    "@type": "PostalAddress",
+    addressLocality: location.city,
+    addressRegion: location.region,
+    addressCountry: location.countryCode,
+  };
   return {
     "@type": "Person",
     "@id": ids.person,
-    name: siteConfig.person.name,
-    jobTitle: siteConfig.person.jobTitle[locale],
-    image: absoluteUrl(siteConfig.person.image),
+    name: person.name,
+    alternateName: person.alternateName,
+    description: content.about.lead,
+    jobTitle: person.jobTitle[locale],
+    image: absoluteUrl(person.photo || person.image),
     url: siteConfig.url,
-    worksFor: { "@id": ids.business },
-    sameAs: sameAs(),
+    mainEntityOfPage: routeUrl("about", locale),
+    worksFor: { "@type": "Organization", name: person.employer.name },
+    address,
+    homeLocation: { "@type": "Place", name: `${location.city}, ${location.region}`, address },
+    ...(person.alumniOf && { alumniOf: { "@type": "EducationalOrganization", name: person.alumniOf } }),
+    knowsLanguage: ["es", "en"],
     knowsAbout: [
-      "Technical SEO",
-      "Local SEO",
-      "Generative Engine Optimization",
-      "Core Web Vitals",
-      "Schema.org",
+      "Desarrollo web",
+      "SEO local",
+      "Google Business Profile",
+      "Datos estructurados Schema.org",
+      "Producción de video corto",
       "Next.js",
-      "Short-form video marketing",
+      "Angular",
     ],
+    sameAs: sameAs(),
   };
 }
 
@@ -127,9 +141,32 @@ export function buildHomeGraph(locale: Locale, content: SiteContent): JsonLd {
     "@context": "https://schema.org",
     "@graph": [
       buildWebSite(locale, content),
-      buildPerson(locale),
+      buildPerson(locale, content),
       buildBusiness(locale, content),
       buildFaqPage(content.faq.items, locale, pageUrl),
+    ],
+  };
+}
+
+/** Grafo de /sobre-mi (/about): ProfilePage cuyo mainEntity es la Person del sitio. */
+export function buildAboutGraph(locale: Locale, content: SiteContent): JsonLd {
+  const pageUrl = routeUrl("about", locale);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": `${pageUrl}#profilepage`,
+        url: pageUrl,
+        name: content.about.metaTitle,
+        description: content.about.metaDescription,
+        inLanguage: localeTags[locale].hreflang,
+        isPartOf: { "@id": ids.website },
+        mainEntity: { "@id": ids.person },
+      },
+      buildWebSite(locale, content),
+      buildPerson(locale, content),
+      buildBusiness(locale, content),
     ],
   };
 }

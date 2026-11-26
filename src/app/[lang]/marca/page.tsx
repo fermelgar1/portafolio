@@ -162,7 +162,7 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/marca">) 
           </ul>
         </Section>
       </main>
-      <SiteFooter content={content} />
+      <SiteFooter content={content} locale={lang} />
     </>
   );
 }

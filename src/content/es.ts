@@ -6,13 +6,14 @@ const es: SiteContent = {
     description:
       "¿Tu negocio no aparece en Google Maps ni lo recomienda ChatGPT? Página web rápida, ficha de Google y videos para conseguir más clientes en Arandas.",
     tagline:
-      "Agencia boutique que convierte a negocios de alto ticket en la primera respuesta en Google, redes sociales y motores de IA mediante SEO técnico, GEO y video vertical.",
+      "Páginas web rápidas y posicionamiento en Google, Google Maps y ChatGPT para negocios de Arandas, Los Altos de Jalisco y Estados Unidos.",
   },
   nav: {
     services: "Servicios",
     method: "Método",
     faq: "Preguntas",
     contact: "Diagnóstico",
+    about: "Sobre mí",
     skipToContent: "Saltar al contenido",
     switchLanguage: "Cambiar idioma",
   },
@@ -183,6 +184,58 @@ const es: SiteContent = {
   },
   footer: {
     rights: "Todos los derechos reservados.",
+  },
+  about: {
+    metaTitle: "Fernando Melgar — Páginas web y Google para negocios en Arandas, Jalisco",
+    metaDescription:
+      "Soy Fernando Melgar. Creo páginas web rápidas y posiciono negocios de Arandas y Los Altos de Jalisco en Google, Google Maps y ChatGPT.",
+    eyebrow: "Páginas web y Google para negocios · Arandas, Jalisco",
+    lead: "Soy Fernando Melgar. Ayudo a clínicas, despachos y negocios de Arandas y Los Altos de Jalisco —y a clientes en EE. UU.— a tener una página web rápida y aparecer en Google, Google Maps y ChatGPT cuando alguien busca lo que ofrecen.",
+    bioTitle: "Quién soy",
+    bio: [
+      "Vivo y trabajo en Arandas, Jalisco. Desde 2017 hago páginas web por mi cuenta y desde 2022 soy desarrollador web en Scio, donde me encargo de que nueve sitios de educación en línea en Estados Unidos carguen rápido y aparezcan en los primeros resultados de búsqueda.",
+      "Antes de dedicarme de lleno al código trabajé cinco años atendiendo clientes y dirigiendo operaciones en restaurantes y una vinícola en Playa del Carmen y Arandas. Esa etapa me enseñó algo que aplico en cada proyecto: una página bonita no sirve de nada si no se traduce en clientes entrando por la puerta o escribiendo por WhatsApp.",
+      "Hoy aplico el mismo estándar técnico de plataformas grandes en Estados Unidos a negocios locales: sitios claros que cargan al instante, fichas de Google Maps bien configuradas y videos cortos pensados para generar confianza real.",
+    ],
+    hobbiesTitle: "Fuera de la pantalla",
+    hobbies: [
+      "Entreno para triatlón de media distancia (70.3), combinando natación, ciclismo y carreras de montaña en Jalisco —he corrido eventos como Ultra Trail Tequila, Ultra Trail Tapalpa y el Maratón de Guadalajara—. Esa disciplina de entrenar paso a paso con métricas reales es la misma con la que mido cada sitio web que entrego.",
+      "También me apasiona grabar y editar video corto de mis entrenamientos y rutas. Ese hábito audiovisual es justo lo que llevo a los negocios con los que trabajo: mostrar en cámara cómo trabajan, quién está detrás y por qué vale la pena elegirlos, sin producciones complicadas.",
+    ],
+    experienceTitle: "Trayectoria",
+    experience: [
+      {
+        period: "2022 – hoy",
+        role: "Desarrollador web",
+        org: "Scio (remoto, EE. UU.)",
+        body: "Optimización de velocidad, estructura y posicionamiento en Google para un grupo educativo estadounidense con 9 sitios web de alto tráfico (Angular SSR, WordPress, Laravel y Craft CMS).",
+      },
+      {
+        period: "2017 – hoy",
+        role: "Consultor independiente",
+        org: "Fernando Melgar",
+        body: "Páginas web rápidas, posicionamiento en Google y Google Maps, recomendación en asistentes de IA y videos cortos para clínicas, despachos y comercios de Arandas y Los Altos de Jalisco.",
+      },
+      {
+        period: "2014 – 2021",
+        role: "Atención a clientes y operación comercial",
+        org: "Playa del Carmen y Arandas",
+        body: "Cinco años en contacto directo con clientes y operación en Cervecería Chapultepec y Vinícola Santa Bárbara.",
+      },
+    ],
+    capabilitiesTitle: "En qué te puedo ayudar",
+    capabilities: [
+      "Páginas web rápidas y claras hechas a la medida",
+      "Aparecer en Google y Google Maps en tu ciudad",
+      "Que ChatGPT y otros asistentes de IA recomienden tu negocio",
+      "Videos cortos para redes sociales que muestran tu trabajo real",
+      "Optimización de velocidad y estructura técnica para sitios existentes (SEO técnico y Schema.org)",
+    ],
+    locationTitle: "Ubicación",
+    location:
+      "Estoy en Arandas, Jalisco, México. Trabajo de forma presencial en Arandas y Los Altos de Jalisco, y de forma remota con negocios en Guadalajara, Estados Unidos y Canadá (en español o en inglés).",
+    elsewhereTitle: "Perfiles oficiales",
+    cta: "Agendar diagnóstico gratuito",
   },
   brandManual: {
     metaTitle: "Manual de marca · Fernando Melgar",

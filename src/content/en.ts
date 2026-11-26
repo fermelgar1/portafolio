@@ -6,13 +6,14 @@ const en: SiteContent = {
     description:
       "Not showing up on Google Maps or ChatGPT? Fast small business websites, Google profile setup and short videos to get more customers. US, Canada, Mexico.",
     tagline:
-      "Boutique agency that makes high-ticket businesses the first answer on Google, social media and AI search through technical SEO, GEO and vertical video.",
+      "Fast websites and visibility on Google, Google Maps, and ChatGPT for businesses in Arandas, Jalisco, and the U.S.",
   },
   nav: {
     services: "Services",
     method: "Method",
     faq: "FAQ",
     contact: "Free audit",
+    about: "About",
     skipToContent: "Skip to content",
     switchLanguage: "Switch language",
   },
@@ -183,6 +184,57 @@ const en: SiteContent = {
   },
   footer: {
     rights: "All rights reserved.",
+  },
+  about: {
+    metaTitle: "Fernando Melgar — Web Development & Search Visibility",
+    metaDescription:
+      "I’m Fernando Melgar. I build fast websites and optimize local and U.S. businesses to show up on Google, Google Maps, and AI assistants.",
+    eyebrow: "Web Development & Search Visibility · Based in Mexico",
+    lead: "I’m Fernando Melgar. I build fast websites and search-ready digital presences so clinics, service firms, and local businesses show up where customers look—on Google, Google Maps, and AI assistants like ChatGPT.",
+    bioTitle: "About me",
+    bio: [
+      "I’m based in Arandas, Jalisco, Mexico, working seamlessly in both English and Spanish with clients in the U.S. and locally. Since 2017 I’ve built websites independently, and since 2022 I’ve worked as a frontend developer at Scio, focusing on technical SEO, structured data, and web performance for a U.S. online education group operating nine high-traffic websites.",
+      "Before moving full-time into software development, I spent five years in hospitality and retail management in Playa del Carmen and Jalisco. That background shapes how I build: clean code and fast load times only matter if they turn visitors into real inquiries and booked clients.",
+    ],
+    hobbiesTitle: "Outside of work",
+    hobbies: [
+      "I train for 70.3 half-Ironman triathlons across swimming, cycling, and trail running—having raced events like Ultra Trail Tequila, Ultra Trail Tapalpa, and the Guadalajara Marathon. Endurance training taught me to rely on steady execution and real metrics rather than guesswork, which is the exact approach I bring to web performance and SEO.",
+      "I also shoot and edit short-form athletic videos on the road and trails. That hands-on video workflow carries straight into my client work, helping businesses show the real people and craft behind their brand on social media.",
+    ],
+    experienceTitle: "Experience",
+    experience: [
+      {
+        period: "2022 – Present",
+        role: "Frontend Developer",
+        org: "Scio (U.S. Education Platform)",
+        body: "Technical SEO, Schema.org structured data, and Core Web Vitals optimization across 9 web properties built with Angular SSR, WordPress, Laravel, and Craft CMS.",
+      },
+      {
+        period: "2017 – Present",
+        role: "Independent Web & Search Consultant",
+        org: "Fernando Melgar",
+        body: "Custom fast websites, local Google visibility, AI search readiness, and short-form video production for clinics, service firms, and local businesses.",
+      },
+      {
+        period: "2014 – 2021",
+        role: "Customer Operations & Management",
+        org: "Playa del Carmen & Jalisco",
+        body: "Five years of hands-on customer service and operations management at Cervecería Chapultepec and Vinícola Santa Bárbara.",
+      },
+    ],
+    capabilitiesTitle: "What I do",
+    capabilities: [
+      "Fast, conversion-focused websites (Next.js, React, Angular)",
+      "Technical SEO & Core Web Vitals optimization",
+      "Structured data (Schema.org) for Google and AI search engines",
+      "Local Google Business Profile setup & optimization",
+      "Short-form video production for business social channels",
+    ],
+    locationTitle: "Location",
+    location:
+      "Based in Arandas, Jalisco, Mexico. Available for remote projects across the U.S. and Canada in English or Spanish, and on-site in Jalisco.",
+    elsewhereTitle: "Official profiles",
+    cta: "Book a free audit",
   },
   brandManual: {
     metaTitle: "Brand guidelines · Fernando Melgar",

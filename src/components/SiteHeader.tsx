@@ -1,14 +1,23 @@
 import Link from "next/link";
 import type { SiteContent } from "@/content";
 import { Logo } from "./Logo";
-import { localeTags, locales, type Locale } from "@/config/site.config";
+import { localeTags, locales, routePath as pathOf, type Locale, type RouteId } from "@/config/site.config";
 
-export function SiteHeader({ locale, content }: { locale: Locale; content: SiteContent }) {
+interface SiteHeaderProps {
+  locale: Locale;
+  content: SiteContent;
+  /** Página actual: las anclas apuntan a la home si no es "home" y el cambio de idioma va a la misma página. */
+  current?: RouteId;
+}
+
+export function SiteHeader({ locale, content, current = "home" }: SiteHeaderProps) {
   const other = locales.find((l) => l !== locale) ?? locale;
+  const home = current === "home" ? "" : pathOf("home", locale);
   const links = [
-    { href: "#servicios", label: content.nav.services },
-    { href: "#metodo", label: content.nav.method },
-    { href: "#faq", label: content.nav.faq },
+    { href: `${home}#servicios`, label: content.nav.services },
+    { href: `${home}#metodo`, label: content.nav.method },
+    { href: `${home}#faq`, label: content.nav.faq },
+    { href: pathOf("about", locale), label: content.nav.about, active: current === "about" },
   ];
 
   return (
@@ -26,7 +35,11 @@ export function SiteHeader({ locale, content }: { locale: Locale; content: SiteC
         <ul className="hidden items-center gap-6 text-sm text-ink-muted md:flex">
           {links.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="transition-colors hover:text-ink">
+              <a
+                href={link.href}
+                aria-current={link.active ? "page" : undefined}
+                className="transition-colors hover:text-ink aria-[current=page]:text-ink"
+              >
                 {link.label}
               </a>
             </li>
@@ -34,7 +47,7 @@ export function SiteHeader({ locale, content }: { locale: Locale; content: SiteC
         </ul>
         <div className="flex items-center gap-3">
           <Link
-            href={`/${other}/`}
+            href={pathOf(current, other)}
             hrefLang={localeTags[other].hreflang}
             lang={other}
             aria-label={`${content.nav.switchLanguage}: ${localeTags[other].label}`}
@@ -43,7 +56,7 @@ export function SiteHeader({ locale, content }: { locale: Locale; content: SiteC
             {other}
           </Link>
           <a
-            href="#contacto"
+            href={`${home}#contacto`}
             className="rounded-md bg-brand px-3.5 py-2 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-700"
           >
             {content.nav.contact}
