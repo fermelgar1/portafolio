@@ -24,11 +24,12 @@
 3. Comercios y talleres de Arandas y Los Altos de Jalisco
 4. Clientes en EE. UU. (vía Upwork, sitio en inglés)
 
-**Promesa en una frase** — _Propuesta:_
+**Promesa en una frase** — **Decidido:**
 
-> "Hago que tus clientes te encuentren cuando buscan lo que vendes: en Google, en Google Maps y cuando le preguntan a ChatGPT."
+> **"Te acerco a tus clientes en todas las plataformas digitales."**
+> EN: _"I bring your customers closer, on every digital platform."_
 
-- [ ] `TODO` Aprobar o reescribir
+Variantes aceptadas para espacios cortos o contextos concretos: "Te acerco a tus clientes donde te buscan" · "Que tus clientes te encuentren en Google, Maps y ChatGPT" (cuando hay que nombrar los canales, p. ej. en el `<h1>`).
 
 **Prueba que respalda la promesa** (solo hechos ya publicados en el sitio): 4+ años de experiencia en EE. UU.; SEO técnico y datos estructurados; rendimiento medible (Lighthouse). `TODO`: casos con resultados reales cuando existan.
 
@@ -81,7 +82,7 @@ Cada referente debe justificarse con al menos uno de los 3 adjetivos.
 
 - [x] Nombre (§1)
 - [x] Cliente ideal (§2)
-- [ ] Promesa en una frase (§2)
+- [x] Promesa en una frase (§2)
 - [x] Adjetivos (§3)
 - [x] Tú/usted (§4)
 - [ ] 2–3 referentes con capturas (§5)
