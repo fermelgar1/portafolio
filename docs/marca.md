@@ -1,6 +1,6 @@
 # Estrategia de marca
 
-> Estado: **borrador para aprobación** (issue #20). Lo marcado como _Propuesta_ se basa en el contenido actual del sitio (`src/content/es.ts`) y en el criterio de lenguaje de #16; lo marcado `TODO` lo decide el dueño del negocio. No se inventan datos.
+> Estado: **aprobado** (issue #20). Decisiones del dueño del negocio; no se inventan datos.
 >
 > Este documento es el input de Marca 2/3 (paleta y tipografía) y Marca 3/3 (logo).
 
@@ -68,15 +68,28 @@ Pregunta para cada decisión visual: _¿esto lo hace más claro, más confiable 
 
 ## 5. Moodboard
 
-Carpeta: `docs/moodboard/` (capturas `01-*.png`, `02-*.png`…). Figma/Penpot opcional; si se usa, enlazar aquí.
+Terna elegida (una por cada combinación de adjetivos y cubre los 4 segmentos, local + EE. UU.):
 
-| # | Referente | Qué tomar | Qué no |
-|---|---|---|---|
-| 1 | `TODO` (sugerencia: sitio de un consultor independiente que admires) | `TODO` | `TODO` |
-| 2 | `TODO` (sugerencia: una landing de producto SaaS sobria, p. ej. estilo Stripe/Linear) | Claridad, jerarquía tipográfica | `TODO` |
-| 3 | `TODO` (sugerencia: un negocio local bien presentado, para el lado "cercano") | Fotografía real, calidez | `TODO` |
+| # | Referente | Qué tomar | Qué no | Adjetivos |
+|---|---|---|---|---|
+| 1 | [Brian Lovin](https://brianlovin.com) — marca personal | Estructura limpia, jerarquía clara, mucho espacio, presenta su trabajo sin alardes | Monocromo frío (compensar con foto real y acento cálido) | Claro · Confiable |
+| 2 | [Basecamp](https://basecamp.com) — producto sin jerga | Tono directo al dueño de negocio, fondos claros cálidos (blanco hueso), tipografía editorial muy legible, alto contraste | Bloques de texto largos (aquí: mensajes breves y escaneables) | Claro · Cercano |
+| 3 | [Tend](https://hellotend.com) — clínica dental local | Fotografía real con luz natural, cremas en lugar de blanco clínico, mensajes centrados en la tranquilidad del cliente (sirve también para el Sitio B) | Escala de franquicia (aquí: trato 1 a 1) | Cercano · Confiable |
 
-Cada referente debe justificarse con al menos uno de los 3 adjetivos.
+**Referentes secundarios** (consultar para detalles puntuales):
+- [Linear](https://linear.app): jerarquía tipográfica y un beneficio por sección. No tomar su modo oscuro ultra-tech.
+- [Stripe](https://stripe.com): cómo respaldar una promesa con datos, tarjetas limpias y contraste controlado.
+- [Cal.com](https://cal.com): diseño de CTAs y "cómo funciona" en 3 pasos.
+- [Maggie Appleton](https://maggieappleton.com) / [Justin Jackson](https://justinjackson.ca): voz en primera persona y párrafos cortos. No tomar ilustración decorativa excesiva.
+- [Aesop](https://aesop.com): neutros cálidos y espacio alrededor de la foto.
+
+Capturas opcionales en `docs/moodboard/` (`01-brianlovin.png`, …).
+
+**Implicaciones para Marca 2/3 (paleta y tipografía):**
+- Los tres referentes usan **fondo claro cálido**; el tema actual es oscuro (`surface: #0b1020`). Evaluar pasar a fondo claro (blanco hueso) con texto casi negro, manteniendo contraste AA.
+- Un solo acento de color, cálido o azul sobrio, usado solo en CTAs; nada de degradados ni efectos.
+- Tipografía legible y con algo de calidez (editorial o grotesca humanista), cargada localmente para no perder Lighthouse.
+- Foto real del dueño (pendiente `person.image` en `site.config.ts`) como pieza central de "Cercano".
 
 ## 6. Pendientes para cerrar #20
 
@@ -85,4 +98,4 @@ Cada referente debe justificarse con al menos uno de los 3 adjetivos.
 - [x] Promesa en una frase (§2)
 - [x] Adjetivos (§3)
 - [x] Tú/usted (§4)
-- [ ] 2–3 referentes con capturas (§5)
+- [x] 2–3 referentes (§5)
