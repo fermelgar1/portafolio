@@ -11,32 +11,37 @@
  *   public/og-image.png     1200x630 ES
  *   public/og-image-en.png  1200x630 EN
  *
- * Para el Sitio B: editar BRAND y OG abajo (mantener en sync con theme.config.ts
- * y site.config.ts) y volver a correr el script.
+ * Los colores salen de src/config/theme.config.ts (Node ≥22.18 importa .ts).
+ * Para el Sitio B: cambiar theme.config.ts, editar OG/monograma abajo y volver a correr.
  */
 import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
+import { themeConfig } from "../src/config/theme.config.ts";
 
+const { colors, brandScale } = themeConfig;
 const BRAND = {
-  surface: "#0b1020",
-  ink: "#eef2fb",
-  inkMuted: "#a9b4cc",
-  brand: "#2563eb",
-  brandLight: "#3b82f6",
-  accent: "#22d3ee",
+  surface: colors.surface,
+  surfaceRaised: colors.surfaceRaised,
+  line: colors.line,
+  ink: colors.ink,
+  inkMuted: colors.inkMuted,
+  brand: colors.brand,
+  brandDark: brandScale[800],
+  accent: colors.accent,
+  dot: brandScale[200],
   monogram: "FM",
 };
 
 const OG = {
   es: {
     name: "Fernando Melgar",
-    tagline: "Visibilidad Omnicanal",
+    tagline: "Páginas web y Google para negocios",
     lines: ["Que te encuentren en Google,", "Google Maps y ChatGPT"],
     foot: "Arandas, Jalisco · MX / US / CA",
   },
   en: {
     name: "Fernando Melgar",
-    tagline: "Omnichannel Visibility",
+    tagline: "Websites and Google for local businesses",
     lines: ["Get found on Google,", "Google Maps and ChatGPT"],
     foot: "Arandas, Jalisco · MX / US / CA",
   },
@@ -45,36 +50,30 @@ const OG = {
 const FONT = "Helvetica Neue, Helvetica, Arial, sans-serif";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
-const iconGradient = `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${BRAND.brandLight}"/><stop offset="1" stop-color="${BRAND.brand}"/></linearGradient>`;
-
-/** Monograma (viewBox 64): cuadrado redondeado con degradado de marca + iniciales + punto acento. */
-const iconBody = `<rect width="64" height="64" rx="14" fill="url(#g)"/>
+/** Monograma (viewBox 64): cuadrado redondeado de color de marca + iniciales + punto acento. */
+const iconBody = `<rect width="64" height="64" rx="14" fill="${BRAND.brand}"/>
 <text x="31" y="43" text-anchor="middle" font-family="${FONT}" font-weight="700" font-size="29" letter-spacing="-1.5" fill="#fff">${BRAND.monogram}</text>
-<circle cx="51" cy="51" r="4.5" fill="${BRAND.accent}"/>`;
+<circle cx="51" cy="51" r="4.5" fill="${BRAND.dot}"/>`;
 
 const iconSvg = (size = 64) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}"><defs>${iconGradient}</defs>${iconBody}</svg>`;
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size}" height="${size}">${iconBody}</svg>`;
 
 function ogSvg(t) {
   const lines = t.lines
     .map((l, i) => `<text x="120" y="${372 + i * 56}" font-size="44" fill="${BRAND.ink}">${esc(l)}</text>`)
     .join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<defs>
-${iconGradient}
-<radialGradient id="glow" cx="0.85" cy="0" r="0.75"><stop offset="0" stop-color="${BRAND.brand}" stop-opacity="0.35"/><stop offset="1" stop-color="${BRAND.surface}" stop-opacity="0"/></radialGradient>
-<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${BRAND.accent}"/><stop offset="1" stop-color="${BRAND.brand}"/></linearGradient>
-</defs>
 <rect width="1200" height="630" fill="${BRAND.surface}"/>
-<rect width="1200" height="630" fill="url(#glow)"/>
+<rect x="0" y="500" width="1200" height="130" fill="${BRAND.surfaceRaised}"/>
+<rect x="0" y="500" width="1200" height="1" fill="${BRAND.line}"/>
 <g transform="translate(120 96) scale(1.125)">${iconBody}</g>
 <g font-family="${FONT}">
 <text x="120" y="248" font-size="76" font-weight="700" fill="${BRAND.ink}">${esc(t.name)}</text>
 <text x="120" y="302" font-size="38" font-weight="600" fill="${BRAND.accent}">${esc(t.tagline)}</text>
 ${lines}
-<text x="120" y="540" font-size="26" fill="${BRAND.inkMuted}">${esc(t.foot)}</text>
+<text x="120" y="574" font-size="26" fill="${BRAND.inkMuted}">${esc(t.foot)}</text>
 </g>
-<rect x="0" y="0" width="12" height="630" fill="url(#bar)"/>
+<rect x="0" y="0" width="12" height="630" fill="${BRAND.brand}"/>
 </svg>`;
 }
 
