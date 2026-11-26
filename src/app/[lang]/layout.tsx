@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = getContent(lang);
+  const ogImage = absoluteUrl(siteConfig.ogImage[lang]);
   return {
     metadataBase: new URL(siteConfig.url),
     title: meta.title,
@@ -37,9 +38,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       url: localizedUrl(lang),
       siteName: siteConfig.businessName,
       locale: localeTags[lang].og,
-      images: [{ url: absoluteUrl(siteConfig.ogImage), width: 1200, height: 630, alt: siteConfig.businessName }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: siteConfig.businessName }],
     },
-    twitter: { card: "summary_large_image", images: [absoluteUrl(siteConfig.ogImage)] },
+    twitter: { card: "summary_large_image", images: [ogImage] },
   };
 }
 
