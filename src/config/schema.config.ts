@@ -26,44 +26,37 @@ function sameAs() {
 
 function buildPerson(locale: Locale, content: SiteContent): JsonLd {
   const { person, location } = siteConfig;
+  const address = {
+    "@type": "PostalAddress",
+    addressLocality: location.city,
+    addressRegion: location.region,
+    addressCountry: location.countryCode,
+  };
   return {
     "@type": "Person",
     "@id": ids.person,
     name: person.name,
-    ...(person.alternateName && { alternateName: person.alternateName }),
-    description: content.about.summary,
+    alternateName: person.alternateName,
+    description: content.about.lead,
     jobTitle: person.jobTitle[locale],
     image: absoluteUrl(person.photo || person.image),
     url: siteConfig.url,
     mainEntityOfPage: routeUrl("about", locale),
-    worksFor: [{ "@id": ids.business }, { "@type": "Organization", name: person.employer.name }],
-    homeLocation: {
-      "@type": "Place",
-      name: `${location.city}, ${location.region}`,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: location.city,
-        addressRegion: location.region,
-        addressCountry: location.countryCode,
-      },
-    },
+    worksFor: { "@type": "Organization", name: person.employer.name },
+    address,
+    homeLocation: { "@type": "Place", name: `${location.city}, ${location.region}`, address },
     ...(person.alumniOf && { alumniOf: { "@type": "EducationalOrganization", name: person.alumniOf } }),
-    hasOccupation: {
-      "@type": "Occupation",
-      name: content.about.occupation,
-      occupationLocation: { "@type": "City", name: location.city },
-      skills: content.about.specialties.join(", "),
-    },
-    sameAs: sameAs(),
+    knowsLanguage: ["es", "en"],
     knowsAbout: [
-      "Technical SEO",
-      "Local SEO",
-      "Generative Engine Optimization",
-      "Core Web Vitals",
-      "Schema.org",
+      "Desarrollo web",
+      "SEO local",
+      "Google Business Profile",
+      "Datos estructurados Schema.org",
+      "Producción de video corto",
       "Next.js",
-      "Short-form video marketing",
+      "Angular",
     ],
+    sameAs: sameAs(),
   };
 }
 

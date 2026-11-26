@@ -33,13 +33,16 @@ export const siteConfig = {
 
   name: "Fernando Melgar",
   /** Nombre comercial del servicio (ProfessionalService). */
-  businessName: "Fernando Melgar · Visibilidad Omnicanal",
+  businessName: "Fernando Melgar",
 
   person: {
     name: "Fernando Melgar",
-    jobTitle: { es: "Ingeniero Frontend y Especialista SEO/GEO", en: "Frontend Engineer & SEO/GEO Specialist" },
-    /** TODO: confirmar nombre completo (p. ej. con segundo apellido) para `alternateName`. */
-    alternateName: "" as string,
+    jobTitle: {
+      es: "Desarrollador web y especialista en posicionamiento en Google",
+      en: "Web Developer & Search Visibility Specialist",
+    },
+    /** Nombre completo, para distinguir la entidad de homónimos. */
+    alternateName: "Fernando Melgar Enriquez",
     image: "/og-image.png",
     /** Foto real (retrato cuadrado en /public). TODO: añadir el asset; vacío = no se muestra. */
     photo: "" as string,

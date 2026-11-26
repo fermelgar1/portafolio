@@ -6,7 +6,7 @@ const es: SiteContent = {
     description:
       "¿Tu negocio no aparece en Google Maps ni lo recomienda ChatGPT? Página web rápida, ficha de Google y videos para conseguir más clientes en Arandas.",
     tagline:
-      "Agencia boutique que convierte a negocios de alto ticket en la primera respuesta en Google, redes sociales y motores de IA mediante SEO técnico, GEO y video vertical.",
+      "Páginas web rápidas y posicionamiento en Google, Google Maps y ChatGPT para negocios de Arandas, Los Altos de Jalisco y Estados Unidos.",
   },
   nav: {
     services: "Servicios",
@@ -186,55 +186,56 @@ const es: SiteContent = {
     rights: "Todos los derechos reservados.",
   },
   about: {
-    metaTitle: "Fernando Melgar — Desarrollador web y SEO en Arandas, Jalisco",
+    metaTitle: "Fernando Melgar — Páginas web y Google para negocios en Arandas, Jalisco",
     metaDescription:
-      "Fernando Melgar es desarrollador web y especialista en SEO/GEO en Arandas, Jalisco. Ingeniero frontend en Scio desde 2022 y freelance desde 2017.",
-    eyebrow: "Desarrollador web y SEO en Arandas, Jalisco",
-    lead: "Soy Fernando Melgar, ingeniero frontend y especialista en SEO técnico y GEO. Ayudo a negocios de Los Altos de Jalisco a aparecer en Google, Google Maps y en las respuestas de la IA.",
-    summary:
-      "Fernando Melgar es un desarrollador web y especialista en SEO/GEO de Arandas, Jalisco (México). Trabaja como ingeniero frontend en Scio desde 2022 y como freelance desde 2017, creando sitios rápidos con datos estructurados para negocios locales.",
+      "Soy Fernando Melgar. Creo páginas web rápidas y posiciono negocios de Arandas y Los Altos de Jalisco en Google, Google Maps y ChatGPT.",
+    eyebrow: "Páginas web y Google para negocios · Arandas, Jalisco",
+    lead: "Soy Fernando Melgar. Ayudo a clínicas, despachos y negocios de Arandas y Los Altos de Jalisco —y a clientes en EE. UU.— a tener una página web rápida y aparecer en Google, Google Maps y ChatGPT cuando alguien busca lo que ofrecen.",
     bioTitle: "Quién soy",
     bio: [
-      "Vivo y trabajo en Arandas, Jalisco. Desde 2017 hago páginas web como freelance y desde 2022 soy ingeniero frontend en Scio, donde trabajo en SEO técnico y rendimiento para un grupo de educación en línea en EE. UU.",
-      "Esa experiencia en sitios de alto tráfico es la que aplico a negocios locales: webs ultrarrápidas, ficha de Google bien configurada y contenido que buscadores y motores de IA entienden y citan.",
-      // TODO: completar con formación (alumniOf) y un dato personal que diferencie de homónimos.
+      "Vivo y trabajo en Arandas, Jalisco. Desde 2017 hago páginas web por mi cuenta y desde 2022 soy desarrollador web en Scio, donde me encargo de que nueve sitios de educación en línea en Estados Unidos carguen rápido y aparezcan en los primeros resultados de búsqueda.",
+      "Antes de dedicarme de lleno al código trabajé cinco años atendiendo clientes y dirigiendo operaciones en restaurantes y una vinícola en Playa del Carmen y Arandas. Esa etapa me enseñó algo que aplico en cada proyecto: una página bonita no sirve de nada si no se traduce en clientes entrando por la puerta o escribiendo por WhatsApp.",
+      "Hoy aplico el mismo estándar técnico de plataformas grandes en Estados Unidos a negocios locales: sitios claros que cargan al instante, fichas de Google Maps bien configuradas y videos cortos pensados para generar confianza real.",
+    ],
+    hobbiesTitle: "Fuera de la pantalla",
+    hobbies: [
+      "Entreno para triatlón de media distancia (70.3), combinando natación, ciclismo y carreras de montaña en Jalisco —he corrido eventos como Ultra Trail Tequila, Ultra Trail Tapalpa y el Maratón de Guadalajara—. Esa disciplina de entrenar paso a paso con métricas reales es la misma con la que mido cada sitio web que entrego.",
+      "También me apasiona grabar y editar video corto de mis entrenamientos y rutas. Ese hábito audiovisual es justo lo que llevo a los negocios con los que trabajo: mostrar en cámara cómo trabajan, quién está detrás y por qué vale la pena elegirlos, sin producciones complicadas.",
     ],
     experienceTitle: "Trayectoria",
     experience: [
       {
         period: "2022 – hoy",
-        role: "Ingeniero Frontend",
-        org: "Scio",
-        body: "SEO técnico, datos estructurados y Core Web Vitals para un grupo de educación en línea en EE. UU.: 9 marcas con Angular SSR, WordPress, Laravel y Craft CMS.",
+        role: "Desarrollador web",
+        org: "Scio (remoto, EE. UU.)",
+        body: "Optimización de velocidad, estructura y posicionamiento en Google para un grupo educativo estadounidense con 9 sitios web de alto tráfico (Angular SSR, WordPress, Laravel y Craft CMS).",
       },
       {
         period: "2017 – hoy",
-        role: "Consultor independiente de web y búsqueda",
+        role: "Consultor independiente",
         org: "Fernando Melgar",
-        body: "Sitios web rápidos a la medida, visibilidad local en Google, preparación para búsqueda con IA y video vertical para clínicas, despachos de servicios y negocios locales.",
+        body: "Páginas web rápidas, posicionamiento en Google y Google Maps, recomendación en asistentes de IA y videos cortos para clínicas, despachos y comercios de Arandas y Los Altos de Jalisco.",
       },
       {
         period: "2014 – 2021",
-        role: "Atención al cliente y gestión de operaciones",
-        org: "Playa del Carmen y Jalisco",
-        body: "Cinco años de atención al cliente y gestión de operaciones en Cervecería Chapultepec y Vinícola Santa Bárbara.",
+        role: "Atención a clientes y operación comercial",
+        org: "Playa del Carmen y Arandas",
+        body: "Cinco años en contacto directo con clientes y operación en Cervecería Chapultepec y Vinícola Santa Bárbara.",
       },
     ],
-    specialtiesTitle: "Especialidades",
-    specialties: [
-      "SEO técnico",
-      "SEO local y Google Business Profile",
-      "GEO: optimización para motores de IA",
-      "Core Web Vitals y rendimiento",
-      "Datos estructurados (Schema.org)",
-      "Sitios web rápidos orientados a conversión (Next.js, React, Angular)",
-      "Video vertical para negocios",
+    capabilitiesTitle: "En qué te puedo ayudar",
+    capabilities: [
+      "Páginas web rápidas y claras hechas a la medida",
+      "Aparecer en Google y Google Maps en tu ciudad",
+      "Que ChatGPT y otros asistentes de IA recomienden tu negocio",
+      "Videos cortos para redes sociales que muestran tu trabajo real",
+      "Optimización de velocidad y estructura técnica para sitios existentes (SEO técnico y Schema.org)",
     ],
     locationTitle: "Ubicación",
-    location: "Arandas, Jalisco, México. Atiendo Los Altos de Jalisco, Guadalajara y clientes en EE. UU. y Canadá de forma remota.",
+    location:
+      "Estoy en Arandas, Jalisco, México. Trabajo de forma presencial en Arandas y Los Altos de Jalisco, y de forma remota con negocios en Guadalajara, Estados Unidos y Canadá (en español o en inglés).",
     elsewhereTitle: "Perfiles oficiales",
     cta: "Agendar diagnóstico gratuito",
-    occupation: "Desarrollador web y especialista SEO",
   },
   brandManual: {
     metaTitle: "Manual de marca · Fernando Melgar",

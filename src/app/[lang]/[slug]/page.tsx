@@ -11,6 +11,7 @@ import {
   siteConfig,
 } from "@/config/site.config";
 import { buildAboutGraph } from "@/config/schema.config";
+import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { Section } from "@/components/Section";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -99,10 +100,18 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/[slug]">)
           </div>
         </Section>
 
-        <Section id="trayectoria" title={t.experienceTitle} className="bg-surface-raised">
+        <Section id="fuera-de-pantalla" title={t.hobbiesTitle} className="bg-surface-raised">
+          <div className="mx-auto max-w-3xl space-y-4 text-lead text-pretty">
+            {t.hobbies.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="trayectoria" title={t.experienceTitle}>
           <ol className="mx-auto max-w-3xl space-y-6">
             {t.experience.map((item) => (
-              <li key={item.role} className="rounded-card border border-line bg-surface p-6">
+              <li key={item.period + item.role} className="rounded-card border border-line bg-surface-raised p-6">
                 <p className="font-mono text-xs text-ink-muted">{item.period}</p>
                 <h3 className="mt-1 text-lg font-bold">
                   {item.role} · {item.org}
@@ -113,17 +122,18 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/[slug]">)
           </ol>
         </Section>
 
-        <Section id="especialidades" title={t.specialtiesTitle}>
-          <ul className="mx-auto flex max-w-3xl flex-wrap justify-center gap-3">
-            {t.specialties.map((s) => (
-              <li key={s} className="rounded-full border border-line px-4 py-2 text-sm">
-                {s}
+        <Section id="ayuda" title={t.capabilitiesTitle} className="bg-surface-raised">
+          <ul className="mx-auto grid max-w-3xl gap-3 sm:grid-cols-2">
+            {t.capabilities.map((c) => (
+              <li key={c} className="flex gap-3 rounded-card border border-line bg-surface p-4">
+                <Icon name="check" className="mt-0.5 size-5 shrink-0 text-accent" />
+                <span>{c}</span>
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section id="ubicacion" title={t.locationTitle} intro={t.location} className="bg-surface-raised">
+        <Section id="ubicacion" title={t.locationTitle} intro={t.location}>
           <div className="text-center">
             <h3 className="text-lg font-bold">{t.elsewhereTitle}</h3>
             <ul className="mt-4 flex flex-wrap justify-center gap-4">

@@ -25,7 +25,7 @@ function essentials() {
     "",
     `**Sobre ${siteConfig.person.name}**`,
     "",
-    content.about.summary,
+    content.about.lead,
   ];
 }
 
@@ -72,7 +72,8 @@ export function buildLlmsFullTxt() {
 
     lines.push("", `### ${c.about.experienceTitle}`);
     lines.push(...c.about.experience.map((e) => `- ${e.period}: ${e.role}, ${e.org}. ${e.body}`));
-    lines.push("", `### ${c.about.specialtiesTitle}`, c.about.specialties.join(", "));
+    lines.push("", `### ${c.about.capabilitiesTitle}`, ...c.about.capabilities.map((x) => `- ${x}`));
+    lines.push("", `### ${c.about.hobbiesTitle}`, ...c.about.hobbies);
 
     lines.push("", `### ${c.faq.title}`);
     for (const faq of c.faq.items) lines.push("", `Q: ${faq.question}`, `A: ${faq.answer}`);
