@@ -32,6 +32,7 @@ export interface SiteContent {
     method: string;
     faq: string;
     contact: string;
+    about: string;
     skipToContent: string;
     switchLanguage: string;
   };
@@ -87,6 +88,29 @@ export interface SiteContent {
   };
   footer: {
     rights: string;
+  };
+  /** Página /sobre-mi (/about): entidad Person para búsquedas del nombre. */
+  about: {
+    /** <title> con el nombre primero. */
+    metaTitle: string;
+    metaDescription: string;
+    /** Antetítulo sobre el <h1> (el h1 es el nombre). */
+    eyebrow: string;
+    lead: string;
+    /** Descripción corta de la persona (JSON-LD Person.description y llms.txt). */
+    summary: string;
+    bioTitle: string;
+    bio: string[];
+    experienceTitle: string;
+    experience: { period: string; role: string; org: string; body: string }[];
+    specialtiesTitle: string;
+    specialties: string[];
+    locationTitle: string;
+    location: string;
+    elsewhereTitle: string;
+    cta: string;
+    /** Ocupación (JSON-LD hasOccupation). */
+    occupation: string;
   };
   /** Mini manual de marca en /[lang]/marca (noindex). */
   brandManual: {

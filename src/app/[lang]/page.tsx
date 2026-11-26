@@ -27,7 +27,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <FaqAccordion content={content} />
         <ContactExpress locale={lang} content={content} />
       </main>
-      <SiteFooter content={content} />
+      <SiteFooter content={content} locale={lang} />
     </>
   );
 }

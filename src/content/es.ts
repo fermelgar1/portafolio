@@ -13,6 +13,7 @@ const es: SiteContent = {
     method: "Método",
     faq: "Preguntas",
     contact: "Diagnóstico",
+    about: "Sobre mí",
     skipToContent: "Saltar al contenido",
     switchLanguage: "Cambiar idioma",
   },
@@ -183,6 +184,51 @@ const es: SiteContent = {
   },
   footer: {
     rights: "Todos los derechos reservados.",
+  },
+  about: {
+    metaTitle: "Fernando Melgar — Desarrollador web y SEO en Arandas, Jalisco",
+    metaDescription:
+      "Fernando Melgar es desarrollador web y especialista en SEO/GEO en Arandas, Jalisco. Ingeniero frontend en Scio desde 2022 y freelance desde 2017.",
+    eyebrow: "Desarrollador web y SEO en Arandas, Jalisco",
+    lead: "Soy Fernando Melgar, ingeniero frontend y especialista en SEO técnico y GEO. Ayudo a negocios de Los Altos de Jalisco a aparecer en Google, Google Maps y en las respuestas de la IA.",
+    summary:
+      "Fernando Melgar es un desarrollador web y especialista en SEO/GEO de Arandas, Jalisco (México). Trabaja como ingeniero frontend en Scio desde 2022 y como freelance desde 2017, creando sitios rápidos con datos estructurados para negocios locales.",
+    bioTitle: "Quién soy",
+    bio: [
+      "Vivo y trabajo en Arandas, Jalisco. Desde 2017 hago páginas web como freelance y desde 2022 soy ingeniero frontend en Scio, donde trabajo en SEO técnico y rendimiento para un grupo de educación en línea en EE. UU.",
+      "Esa experiencia en sitios de alto tráfico es la que aplico a negocios locales: webs ultrarrápidas, ficha de Google bien configurada y contenido que buscadores y motores de IA entienden y citan.",
+      // TODO: completar con formación (alumniOf) y un dato personal que diferencie de homónimos.
+    ],
+    experienceTitle: "Trayectoria",
+    experience: [
+      {
+        period: "2022 – hoy",
+        role: "Ingeniero Frontend",
+        org: "Scio",
+        body: "SEO técnico, datos estructurados y Core Web Vitals para un grupo de educación en línea en EE. UU.: 9 marcas con Angular SSR, WordPress, Laravel y Craft CMS.",
+      },
+      {
+        period: "2017 – hoy",
+        role: "Desarrollador web freelance",
+        org: "Fernando Melgar · Visibilidad Omnicanal",
+        body: "Páginas web, SEO local y video vertical para negocios de Arandas y Los Altos de Jalisco.",
+      },
+    ],
+    specialtiesTitle: "Especialidades",
+    specialties: [
+      "SEO técnico",
+      "SEO local y Google Business Profile",
+      "GEO: optimización para motores de IA",
+      "Core Web Vitals y rendimiento",
+      "Datos estructurados (Schema.org)",
+      "Next.js y Angular",
+      "Video vertical para negocios",
+    ],
+    locationTitle: "Ubicación",
+    location: "Arandas, Jalisco, México. Atiendo Los Altos de Jalisco, Guadalajara y clientes en EE. UU. y Canadá de forma remota.",
+    elsewhereTitle: "Perfiles oficiales",
+    cta: "Agendar diagnóstico gratuito",
+    occupation: "Desarrollador web y especialista SEO",
   },
   brandManual: {
     metaTitle: "Manual de marca · Fernando Melgar",

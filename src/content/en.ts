@@ -13,6 +13,7 @@ const en: SiteContent = {
     method: "Method",
     faq: "FAQ",
     contact: "Free audit",
+    about: "About",
     skipToContent: "Skip to content",
     switchLanguage: "Switch language",
   },
@@ -183,6 +184,51 @@ const en: SiteContent = {
   },
   footer: {
     rights: "All rights reserved.",
+  },
+  about: {
+    metaTitle: "Fernando Melgar — Web Developer & SEO in Arandas, Jalisco",
+    metaDescription:
+      "Fernando Melgar is a web developer and SEO/GEO specialist based in Arandas, Jalisco, Mexico. Frontend engineer at Scio since 2022 and freelancer since 2017.",
+    eyebrow: "Web developer & SEO in Arandas, Jalisco",
+    lead: "I'm Fernando Melgar, a frontend engineer and technical SEO/GEO specialist. I help businesses show up on Google, Google Maps and in AI answers.",
+    summary:
+      "Fernando Melgar is a web developer and SEO/GEO specialist from Arandas, Jalisco (Mexico). He has worked as a frontend engineer at Scio since 2022 and as a freelancer since 2017, building fast websites with structured data for local businesses.",
+    bioTitle: "About me",
+    bio: [
+      "I live and work in Arandas, Jalisco, Mexico. I've built websites as a freelancer since 2017, and since 2022 I've been a frontend engineer at Scio, working on technical SEO and performance for a US online education group.",
+      "I bring that high-traffic experience to local businesses: ultra-fast websites, a well-configured Google Business Profile and content that search engines and AI assistants understand and cite.",
+      // TODO: add education (alumniOf) and a personal detail that sets him apart from namesakes.
+    ],
+    experienceTitle: "Experience",
+    experience: [
+      {
+        period: "2022 – present",
+        role: "Frontend Engineer",
+        org: "Scio",
+        body: "Technical SEO, structured data and Core Web Vitals for a US online education group: 9 brands on Angular SSR, WordPress, Laravel and Craft CMS.",
+      },
+      {
+        period: "2017 – present",
+        role: "Freelance web developer",
+        org: "Fernando Melgar · Visibilidad Omnicanal",
+        body: "Websites, local SEO and short-form video for businesses in Arandas and Los Altos de Jalisco.",
+      },
+    ],
+    specialtiesTitle: "Specialties",
+    specialties: [
+      "Technical SEO",
+      "Local SEO & Google Business Profile",
+      "GEO: Generative Engine Optimization",
+      "Core Web Vitals & performance",
+      "Structured data (Schema.org)",
+      "Next.js & Angular",
+      "Short-form video for businesses",
+    ],
+    locationTitle: "Location",
+    location: "Arandas, Jalisco, Mexico. Serving Los Altos de Jalisco, Guadalajara and remote clients in the US and Canada.",
+    elsewhereTitle: "Official profiles",
+    cta: "Book a free audit",
+    occupation: "Web developer and SEO specialist",
   },
   brandManual: {
     metaTitle: "Brand guidelines · Fernando Melgar",

@@ -21,6 +21,12 @@ export const localeTags: Record<Locale, { hreflang: string; og: string; label: s
   en: { hreflang: "en-US", og: "en_US", label: "English" },
 };
 
+export interface Route {
+  path: Record<Locale, string>;
+  priority: number;
+  changeFrequency: "monthly" | "weekly" | "yearly";
+}
+
 export const siteConfig = {
   /** URL pública sin barra final. Se puede sobreescribir con NEXT_PUBLIC_SITE_URL. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://fernandomelgar.dev").replace(/\/$/, ""),
@@ -32,7 +38,16 @@ export const siteConfig = {
   person: {
     name: "Fernando Melgar",
     jobTitle: { es: "Ingeniero Frontend y Especialista SEO/GEO", en: "Frontend Engineer & SEO/GEO Specialist" },
-    image: "/og-image.png", // TODO: foto/retrato real
+    /** TODO: confirmar nombre completo (p. ej. con segundo apellido) para `alternateName`. */
+    alternateName: "" as string,
+    image: "/og-image.png",
+    /** Foto real (retrato cuadrado en /public). TODO: añadir el asset; vacío = no se muestra. */
+    photo: "" as string,
+    /** TODO: institución de estudios (alumniOf). Vacío = se omite del JSON-LD. */
+    alumniOf: "" as string,
+    /** Inicio de trayectoria, para JSON-LD/llms. */
+    freelanceSince: 2017,
+    employer: { name: "Scio", since: 2022 },
   },
 
   /** Imagen para redes (Open Graph/Twitter), 1200x630 por idioma. Se regeneran con `npm run brand`. */
@@ -69,8 +84,14 @@ export const siteConfig = {
     upwork: "https://www.upwork.com/freelancers/~01419f442ff8821603",
   },
 
-  /** Rutas indexables (sin prefijo de idioma). Alimenta sitemap.xml y llms.txt. */
-  routes: [{ path: "", priority: 1, changeFrequency: "monthly" as const }],
+  /**
+   * Rutas indexables con slug por idioma (sin prefijo de idioma).
+   * Alimenta sitemap.xml, hreflang y llms.txt. El slug de cada idioma lo resuelve `[lang]/[slug]`.
+   */
+  routes: {
+    home: { path: { es: "", en: "" }, priority: 1, changeFrequency: "monthly" },
+    about: { path: { es: "sobre-mi", en: "about" }, priority: 0.8, changeFrequency: "monthly" },
+  } satisfies Record<string, Route>,
 
   /** Ruta del caso de estudio (se activa en la Fase 4). */
   caseStudyPath: "" as string, // TODO: p.ej. "/casos/consultorio-dental"
@@ -94,4 +115,32 @@ export function absoluteUrl(path = "") {
 export function localizedUrl(locale: Locale, path = "") {
   const p = path.replace(/^\/|\/$/g, "");
   return absoluteUrl(`/${locale}/${p ? `${p}/` : ""}`);
+}
+
+export type RouteId = keyof typeof siteConfig.routes;
+
+/** Ruta relativa (`/es/sobre-mi/`) de una ruta registrada, para enlaces internos. */
+export function routePath(id: RouteId, locale: Locale) {
+  const slug = siteConfig.routes[id].path[locale];
+  return `/${locale}/${slug ? `${slug}/` : ""}`;
+}
+
+/** URL canónica de una ruta registrada en `siteConfig.routes`. */
+export function routeUrl(id: RouteId, locale: Locale) {
+  return localizedUrl(locale, siteConfig.routes[id].path[locale]);
+}
+
+/** Mapa hreflang → URL (incluye x-default) para metadata y sitemap. */
+export function routeAlternates(id: RouteId) {
+  return {
+    ...Object.fromEntries(locales.map((l) => [localeTags[l].hreflang, routeUrl(id, l)])),
+    "x-default": routeUrl(id, defaultLocale),
+  };
+}
+
+/** Ruta del slug localizado (`[lang]/[slug]`) → id de ruta. */
+export function routeBySlug(locale: Locale, slug: string) {
+  return (Object.keys(siteConfig.routes) as RouteId[]).find(
+    (id) => id !== "home" && siteConfig.routes[id].path[locale] === slug,
+  );
 }
