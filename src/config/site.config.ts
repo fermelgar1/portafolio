@@ -35,8 +35,8 @@ export const siteConfig = {
     image: "/og-image.png", // TODO: foto/retrato real
   },
 
-  /** Imagen para redes (Open Graph/Twitter), 1200x630. TODO: reemplazar la provisional. */
-  ogImage: "/og-image.png",
+  /** Imagen para redes (Open Graph/Twitter), 1200x630 por idioma. Se regeneran con `npm run brand`. */
+  ogImage: { es: "/og-image.png", en: "/og-image-en.png" } as Record<Locale, string>,
 
   contact: {
     email: "hola@fernandomelgar.dev",
@@ -66,7 +66,7 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/fermelgar1/",
     tiktok: "", // TODO
     youtube: "", // TODO
-    upwork: "", // TODO (Fase 5)
+    upwork: "https://www.upwork.com/freelancers/~01419f442ff8821603",
   },
 
   /** Rutas indexables (sin prefijo de idioma). Alimenta sitemap.xml y llms.txt. */
