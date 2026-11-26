@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { getContent, hasLocale } from "@/content";
@@ -7,6 +7,13 @@ import { absoluteUrl, defaultLocale, localeTags, locales, localizedUrl, siteConf
 import { themeConfig, themeCssVariables } from "@/config/theme.config";
 
 const sans = Geist({ variable: "--font-sans-family", subsets: ["latin"], display: "swap" });
+// Fuente display solo para h1/h2: un único peso (700) para no cargar de más.
+const display = Bricolage_Grotesque({
+  variable: "--font-display-family",
+  subsets: ["latin"],
+  weight: "700",
+  display: "swap",
+});
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -47,7 +54,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={localeTags[lang].hreflang} className={`${sans.variable} h-full antialiased`}>
+    <html lang={localeTags[lang].hreflang} className={`${sans.variable} ${display.variable} h-full antialiased`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCssVariables() }} />
       </head>

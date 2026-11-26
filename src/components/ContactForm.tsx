@@ -65,7 +65,7 @@ export function ContactForm({ whatsapp, email, messageTemplate, websiteSuffix, l
       </div>
       <button
         type="submit"
-        className="w-full rounded-lg bg-brand px-6 py-3.5 font-semibold text-brand-ink transition-opacity hover:opacity-90"
+        className="w-full rounded-lg bg-brand px-6 py-3.5 font-semibold text-brand-ink transition-colors hover:bg-brand-700"
       >
         {labels.submit}
       </button>

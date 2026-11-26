@@ -43,7 +43,7 @@ export function SiteHeader({ locale, content }: { locale: Locale; content: SiteC
           </Link>
           <a
             href="#contacto"
-            className="rounded-md bg-brand px-3.5 py-2 text-sm font-semibold text-brand-ink transition-opacity hover:opacity-90"
+            className="rounded-md bg-brand px-3.5 py-2 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-700"
           >
             {content.nav.contact}
           </a>

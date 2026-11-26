@@ -15,10 +15,10 @@ export function Section({ id, title, intro, children, className = "" }: SectionP
     <section id={id} aria-labelledby={headingId} className={`scroll-mt-20 py-20 sm:py-24 ${className}`}>
       <div className="mx-auto max-w-6xl px-5">
         <header className="mx-auto mb-12 max-w-3xl text-center">
-          <h2 id={headingId} className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+          <h2 id={headingId} className="font-display text-heading font-bold tracking-tight text-balance">
             {title}
           </h2>
-          {intro && <p className="mt-4 text-lg text-pretty text-ink-muted">{intro}</p>}
+          {intro && <p className="mt-4 text-lead text-pretty text-ink-muted">{intro}</p>}
         </header>
         {children}
       </div>

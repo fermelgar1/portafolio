@@ -6,7 +6,7 @@ export function ProblemVsSolution({ content }: { content: SiteContent }) {
   return (
     <Section id="metodo" title={problem.title} intro={problem.intro}>
       <div className="grid gap-6 md:grid-cols-2">
-        <article className="rounded-card border border-line bg-surface-raised p-7">
+        <article className="lift rounded-card border border-line bg-surface-raised p-7">
           <h3 className="text-xl font-semibold">{problem.traditionalTitle}</h3>
           <ul className="mt-5 space-y-3">
             {problem.traditional.map((item) => (
@@ -17,7 +17,7 @@ export function ProblemVsSolution({ content }: { content: SiteContent }) {
             ))}
           </ul>
         </article>
-        <article className="rounded-card border border-brand/60 bg-surface-raised p-7">
+        <article className="lift rounded-card border border-brand/60 bg-surface-raised p-7">
           <h3 className="text-xl font-semibold">{problem.omnichannelTitle}</h3>
           <ol className="mt-5 space-y-3">
             {problem.omnichannel.map((item, i) => (
