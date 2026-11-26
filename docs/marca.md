@@ -26,10 +26,10 @@
 
 **Promesa en una frase** — **Decidido:**
 
-> **"Te acerco a tus clientes en todas las plataformas digitales."**
-> EN: _"I bring your customers closer, on every digital platform."_
+> **"Te acerco a tus clientes donde te buscan."**
+> EN: _"I bring you closer to your customers, wherever they look for you."_
 
-Variantes aceptadas para espacios cortos o contextos concretos: "Te acerco a tus clientes donde te buscan" · "Que tus clientes te encuentren en Google, Maps y ChatGPT" (cuando hay que nombrar los canales, p. ej. en el `<h1>`).
+Variante cuando hay que nombrar los canales (p. ej. en el `<h1>`): "Que tus clientes te encuentren en Google, Maps y ChatGPT".
 
 **Prueba que respalda la promesa** (solo hechos ya publicados en el sitio): 4+ años de experiencia en EE. UU.; SEO técnico y datos estructurados; rendimiento medible (Lighthouse). `TODO`: casos con resultados reales cuando existan.
 
