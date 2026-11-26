@@ -1,5 +1,6 @@
 import type { SiteContent } from "@/content";
 import { Section } from "./Section";
+import { Icon } from "./Icon";
 
 export function ServicesGrid({ content }: { content: SiteContent }) {
   const { services } = content;
@@ -10,7 +11,7 @@ export function ServicesGrid({ content }: { content: SiteContent }) {
           <li key={pkg.id}>
             <article
               id={pkg.id}
-              className={`flex h-full flex-col rounded-card border bg-surface-raised p-7 ${
+              className={`lift flex h-full flex-col rounded-card border bg-surface-raised p-7 ${
                 pkg.featured ? "border-brand ring-1 ring-brand" : "border-line"
               }`}
             >
@@ -21,15 +22,15 @@ export function ServicesGrid({ content }: { content: SiteContent }) {
               <ul className="mt-6 flex-1 space-y-3 text-sm">
                 {pkg.deliverables.map((d) => (
                   <li key={d} className="flex gap-3">
-                    <span aria-hidden="true" className="text-positive">✓</span>
+                    <Icon name="check" className="mt-0.5 size-4 text-positive" />
                     {d}
                   </li>
                 ))}
               </ul>
               <a
                 href="#contacto"
-                className={`mt-8 rounded-lg px-5 py-3 text-center font-semibold transition-opacity hover:opacity-90 ${
-                  pkg.featured ? "bg-brand text-brand-ink" : "border border-line"
+                className={`mt-8 rounded-lg px-5 py-3 text-center font-semibold transition-colors ${
+                  pkg.featured ? "bg-brand text-brand-ink hover:bg-brand-700" : "border border-line hover:border-ink"
                 }`}
               >
                 {services.cta}

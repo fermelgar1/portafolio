@@ -8,7 +8,7 @@ import { Section } from "./Section";
 export function FaqAccordion({ content }: { content: SiteContent }) {
   const { faq } = content;
   return (
-    <Section id="faq" title={faq.title} className="bg-surface-raised/40">
+    <Section id="faq" title={faq.title} className="bg-surface-raised">
       <div className="mx-auto max-w-3xl divide-y divide-line rounded-card border border-line bg-surface">
         {faq.items.map((item, i) => (
           <details key={item.question} className="group" open={i === 0}>

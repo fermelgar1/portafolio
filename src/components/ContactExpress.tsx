@@ -2,6 +2,7 @@ import type { SiteContent } from "@/content";
 import { siteConfig, contactHref, type Locale } from "@/config/site.config";
 import { Section } from "./Section";
 import { ContactForm } from "./ContactForm";
+import { Icon } from "./Icon";
 
 export function ContactExpress({ locale, content }: { locale: Locale; content: SiteContent }) {
   const { contact } = content;
@@ -25,6 +26,7 @@ export function ContactExpress({ locale, content }: { locale: Locale; content: S
           {siteConfig.contact.whatsapp ? (
             <>
               <a href={contactHref(locale)} rel="noopener" target="_blank" className="font-semibold text-ink underline underline-offset-4">
+                <Icon name="message-circle" className="mr-1 inline size-4 align-[-0.2em]" />
                 {contact.whatsappFallback}
               </a>{" "}
               {contact.emailFallback}
@@ -33,6 +35,7 @@ export function ContactExpress({ locale, content }: { locale: Locale; content: S
             contact.emailDirect
           )}{" "}
           <a href={`mailto:${siteConfig.contact.email}`} className="underline underline-offset-4">
+            <Icon name="mail" className="mr-1 inline size-4 align-[-0.2em]" />
             {siteConfig.contact.email}
           </a>
         </p>

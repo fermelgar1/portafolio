@@ -12,11 +12,29 @@
   --color-ink-muted: var(--theme-ink-muted);
   --color-brand: var(--theme-brand);
   --color-brand-ink: var(--theme-brand-ink);
+  --color-brand-50: var(--theme-brand-50);
+  --color-brand-100: var(--theme-brand-100);
+  --color-brand-200: var(--theme-brand-200);
+  --color-brand-300: var(--theme-brand-300);
+  --color-brand-400: var(--theme-brand-400);
+  --color-brand-500: var(--theme-brand-500);
+  --color-brand-600: var(--theme-brand-600);
+  --color-brand-700: var(--theme-brand-700);
+  --color-brand-800: var(--theme-brand-800);
+  --color-brand-900: var(--theme-brand-900);
+  --color-brand-950: var(--theme-brand-950);
   --color-accent: var(--theme-accent);
   --color-negative: var(--theme-negative);
   --color-positive: var(--theme-positive);
   --radius-card: var(--theme-radius);
   --font-sans: var(--font-sans-family), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-family), var(--font-sans-family), ui-sans-serif, sans-serif;
+  --text-display: var(--theme-text-display);
+  --text-display--line-height: var(--theme-text-display-lh);
+  --text-heading: var(--theme-text-heading);
+  --text-heading--line-height: var(--theme-text-heading-lh);
+  --text-lead: var(--theme-text-lead);
+  --text-lead--line-height: var(--theme-text-lead-lh);
 }
 
 html {
@@ -43,4 +61,26 @@ details > summary::-webkit-details-marker {
 }
 details[open] .faq-icon {
   transform: rotate(45deg);
+}
+.faq-icon {
+  transition: transform 200ms ease;
+}
+
+/* Microinteracciones solo CSS: elevar tarjetas y CTAs al pasar el cursor */
+@media (prefers-reduced-motion: no-preference) {
+  .lift {
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease,
+      border-color 200ms ease;
+  }
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px color-mix(in oklab, var(--color-ink) 25%, transparent);
+  }
+}
+
+::selection {
+  background: var(--color-brand-200);
+  color: var(--color-ink);
 }

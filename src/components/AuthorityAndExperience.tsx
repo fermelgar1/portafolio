@@ -9,7 +9,7 @@ import { Section } from "./Section";
 export function AuthorityAndExperience({ content, caseStudy }: { content: SiteContent; caseStudy?: ReactNode }) {
   const { authority } = content;
   return (
-    <Section id="experiencia" title={authority.title} intro={authority.intro} className="bg-surface-raised/40">
+    <Section id="experiencia" title={authority.title} intro={authority.intro} className="bg-surface-raised">
       <ul className="grid gap-6 md:grid-cols-3">
         {authority.highlights.map((h) => (
           <li key={h.title} className="rounded-card border border-line bg-surface p-6">
