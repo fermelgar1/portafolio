@@ -1,0 +1,1026 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título SEO",
+          "widget": "input"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Meta descripción",
+          "widget": "textarea"
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Tagline",
+          "widget": "textarea",
+          "description": "Propuesta de valor en una oración (llms.txt)."
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "tagline"
+      ],
+      "additionalProperties": false,
+      "title": "Metadatos"
+    },
+    "nav": {
+      "type": "object",
+      "properties": {
+        "services": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Servicios",
+          "widget": "input"
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Método",
+          "widget": "input"
+        },
+        "faq": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Preguntas",
+          "widget": "input"
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Contacto",
+          "widget": "input"
+        },
+        "about": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Sobre mí",
+          "widget": "input"
+        },
+        "skipToContent": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Saltar al contenido",
+          "widget": "input"
+        },
+        "switchLanguage": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Cambiar idioma",
+          "widget": "input"
+        }
+      },
+      "required": [
+        "services",
+        "method",
+        "faq",
+        "contact",
+        "about",
+        "skipToContent",
+        "switchLanguage"
+      ],
+      "additionalProperties": false,
+      "title": "Navegación"
+    },
+    "hero": {
+      "type": "object",
+      "properties": {
+        "badge": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Antetítulo",
+          "widget": "input"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título (h1)",
+          "widget": "input"
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Subtítulo",
+          "widget": "textarea"
+        },
+        "primaryCta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "CTA principal",
+          "widget": "input"
+        },
+        "secondaryCta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "CTA secundario",
+          "widget": "input"
+        }
+      },
+      "required": [
+        "badge",
+        "title",
+        "subtitle",
+        "primaryCta",
+        "secondaryCta"
+      ],
+      "additionalProperties": false,
+      "title": "Hero"
+    },
+    "problem": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título",
+          "widget": "input"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro",
+          "widget": "textarea"
+        },
+        "traditionalTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título columna tradicional",
+          "widget": "input"
+        },
+        "traditional": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Elemento",
+            "widget": "input"
+          },
+          "title": "Puntos tradicional"
+        },
+        "omnichannelTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título columna omnicanal",
+          "widget": "input"
+        },
+        "omnichannel": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Elemento",
+            "widget": "input"
+          },
+          "title": "Puntos omnicanal"
+        }
+      },
+      "required": [
+        "title",
+        "intro",
+        "traditionalTitle",
+        "traditional",
+        "omnichannelTitle",
+        "omnichannel"
+      ],
+      "additionalProperties": false,
+      "title": "Problema vs solución"
+    },
+    "authority": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título",
+          "widget": "input"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro",
+          "widget": "textarea"
+        },
+        "highlights": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Título",
+                "widget": "input"
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Texto",
+                "widget": "textarea"
+              }
+            },
+            "required": [
+              "title",
+              "body"
+            ],
+            "additionalProperties": false,
+            "title": "Destacado"
+          },
+          "title": "Destacados"
+        },
+        "caseStudyTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título caso de estudio",
+          "widget": "input"
+        },
+        "caseStudyPending": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Caso de estudio (pendiente)",
+          "widget": "textarea"
+        }
+      },
+      "required": [
+        "title",
+        "intro",
+        "highlights",
+        "caseStudyTitle",
+        "caseStudyPending"
+      ],
+      "additionalProperties": false,
+      "title": "Autoridad y experiencia"
+    },
+    "services": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título",
+          "widget": "input"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro",
+          "widget": "textarea"
+        },
+        "cta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "CTA",
+          "widget": "input"
+        },
+        "packages": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$",
+                "title": "ID",
+                "description": "Slug estable (kebab-case); ancla y @id en JSON-LD."
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Nombre",
+                "widget": "input"
+              },
+              "billing": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Cobro",
+                "widget": "input",
+                "description": "\"Pago único\" / \"Mensual\""
+              },
+              "price": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Precio (texto visible)",
+                "widget": "input"
+              },
+              "priceFrom": {
+                "type": "number",
+                "minimum": 0,
+                "title": "Precio desde",
+                "description": "Mínimo numérico para Offer en JSON-LD."
+              },
+              "priceTo": {
+                "type": "number",
+                "minimum": 0,
+                "title": "Precio hasta"
+              },
+              "currency": {
+                "type": "string",
+                "enum": [
+                  "MXN",
+                  "USD"
+                ],
+                "title": "Moneda"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Descripción",
+                "widget": "textarea"
+              },
+              "deliverables": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "title": "Elemento",
+                  "widget": "input"
+                },
+                "title": "Entregables"
+              },
+              "featured": {
+                "title": "Destacado",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "billing",
+              "price",
+              "priceFrom",
+              "priceTo",
+              "currency",
+              "description",
+              "deliverables"
+            ],
+            "additionalProperties": false,
+            "title": "Paquete"
+          },
+          "title": "Paquetes"
+        }
+      },
+      "required": [
+        "title",
+        "intro",
+        "cta",
+        "packages"
+      ],
+      "additionalProperties": false,
+      "title": "Servicios"
+    },
+    "faq": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título",
+          "widget": "input"
+        },
+        "items": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Pregunta",
+                "widget": "input"
+              },
+              "answer": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Respuesta",
+                "widget": "textarea"
+              }
+            },
+            "required": [
+              "question",
+              "answer"
+            ],
+            "additionalProperties": false,
+            "title": "Pregunta frecuente"
+          },
+          "title": "Preguntas"
+        }
+      },
+      "required": [
+        "title",
+        "items"
+      ],
+      "additionalProperties": false,
+      "title": "Preguntas frecuentes"
+    },
+    "contact": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título",
+          "widget": "input"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro",
+          "widget": "textarea"
+        },
+        "nameLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Etiqueta nombre",
+          "widget": "input"
+        },
+        "businessLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Etiqueta negocio",
+          "widget": "input"
+        },
+        "websiteLabel": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Etiqueta sitio web",
+          "widget": "input"
+        },
+        "websitePlaceholder": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Placeholder sitio web",
+          "widget": "input"
+        },
+        "submit": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Botón enviar (WhatsApp)",
+          "widget": "input"
+        },
+        "submitEmail": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Botón enviar (correo)",
+          "widget": "input",
+          "description": "Cuando no hay WhatsApp configurado."
+        },
+        "emailDirect": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Texto previo al email",
+          "widget": "input",
+          "description": "Cuando no hay WhatsApp configurado."
+        },
+        "whatsappFallback": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Fallback WhatsApp",
+          "widget": "input"
+        },
+        "emailFallback": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Fallback correo",
+          "widget": "input"
+        },
+        "messageTemplate": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Plantilla de mensaje",
+          "widget": "textarea",
+          "description": "Placeholders: {name}, {business}, {website}."
+        },
+        "websiteSuffix": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Sufijo sitio web",
+          "widget": "input"
+        }
+      },
+      "required": [
+        "title",
+        "intro",
+        "nameLabel",
+        "businessLabel",
+        "websiteLabel",
+        "websitePlaceholder",
+        "submit",
+        "submitEmail",
+        "emailDirect",
+        "whatsappFallback",
+        "emailFallback",
+        "messageTemplate",
+        "websiteSuffix"
+      ],
+      "additionalProperties": false,
+      "title": "Contacto"
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "rights": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Derechos",
+          "widget": "input"
+        }
+      },
+      "required": [
+        "rights"
+      ],
+      "additionalProperties": false,
+      "title": "Pie de página"
+    },
+    "about": {
+      "type": "object",
+      "properties": {
+        "metaTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título SEO",
+          "widget": "input",
+          "description": "Con el nombre primero."
+        },
+        "metaDescription": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Meta descripción",
+          "widget": "textarea"
+        },
+        "eyebrow": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Antetítulo",
+          "widget": "input",
+          "description": "Va sobre el h1 (el h1 es el nombre)."
+        },
+        "lead": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro",
+          "widget": "textarea",
+          "description": "Primera persona; también Person.description y llms.txt."
+        },
+        "bioTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título bio",
+          "widget": "input"
+        },
+        "bio": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Párrafo",
+            "widget": "textarea"
+          },
+          "title": "Bio (párrafos)"
+        },
+        "hobbiesTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título hobbies",
+          "widget": "input"
+        },
+        "hobbies": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Elemento",
+            "widget": "input"
+          },
+          "title": "Hobbies"
+        },
+        "experienceTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título experiencia",
+          "widget": "input"
+        },
+        "experience": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "period": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Periodo",
+                "widget": "input"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Rol",
+                "widget": "input"
+              },
+              "org": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Organización",
+                "widget": "input"
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Descripción",
+                "widget": "textarea"
+              }
+            },
+            "required": [
+              "period",
+              "role",
+              "org",
+              "body"
+            ],
+            "additionalProperties": false,
+            "title": "Puesto"
+          },
+          "title": "Experiencia"
+        },
+        "capabilitiesTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título capacidades",
+          "widget": "input"
+        },
+        "capabilities": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Elemento",
+            "widget": "input"
+          },
+          "title": "Capacidades"
+        },
+        "locationTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título ubicación",
+          "widget": "input"
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Ubicación",
+          "widget": "input"
+        },
+        "elsewhereTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título redes",
+          "widget": "input"
+        },
+        "cta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "CTA",
+          "widget": "input"
+        }
+      },
+      "required": [
+        "metaTitle",
+        "metaDescription",
+        "eyebrow",
+        "lead",
+        "bioTitle",
+        "bio",
+        "hobbiesTitle",
+        "hobbies",
+        "experienceTitle",
+        "experience",
+        "capabilitiesTitle",
+        "capabilities",
+        "locationTitle",
+        "location",
+        "elsewhereTitle",
+        "cta"
+      ],
+      "additionalProperties": false,
+      "title": "Sobre mí",
+      "description": "Página /sobre-mi (/about): entidad Person."
+    },
+    "brandManual": {
+      "type": "object",
+      "properties": {
+        "metaTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título SEO",
+          "widget": "input"
+        },
+        "metaDescription": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Meta descripción",
+          "widget": "textarea"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título",
+          "widget": "input"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro",
+          "widget": "textarea"
+        },
+        "backHome": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Volver al inicio",
+          "widget": "input"
+        },
+        "logo": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Título",
+              "widget": "input"
+            },
+            "intro": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Intro",
+              "widget": "textarea"
+            },
+            "full": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Logo completo",
+              "widget": "input"
+            },
+            "mark": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Símbolo",
+              "widget": "input"
+            },
+            "mono": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Monocromo",
+              "widget": "input"
+            }
+          },
+          "required": [
+            "title",
+            "intro",
+            "full",
+            "mark",
+            "mono"
+          ],
+          "additionalProperties": false,
+          "title": "Logo"
+        },
+        "clearSpace": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Título",
+              "widget": "input"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Texto",
+              "widget": "textarea"
+            },
+            "minSize": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Tamaño mínimo",
+              "widget": "input"
+            }
+          },
+          "required": [
+            "title",
+            "text",
+            "minSize"
+          ],
+          "additionalProperties": false,
+          "title": "Área de respeto"
+        },
+        "usage": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Título",
+              "widget": "input"
+            },
+            "dosTitle": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Título sí",
+              "widget": "input"
+            },
+            "dos": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Elemento",
+                "widget": "input"
+              },
+              "title": "Sí"
+            },
+            "dontsTitle": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Título no",
+              "widget": "input"
+            },
+            "donts": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Elemento",
+                "widget": "input"
+              },
+              "title": "No"
+            }
+          },
+          "required": [
+            "title",
+            "dosTitle",
+            "dos",
+            "dontsTitle",
+            "donts"
+          ],
+          "additionalProperties": false,
+          "title": "Uso"
+        },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Título",
+              "widget": "input"
+            },
+            "intro": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Intro",
+              "widget": "textarea"
+            }
+          },
+          "required": [
+            "title",
+            "intro"
+          ],
+          "additionalProperties": false,
+          "title": "Colores"
+        },
+        "type": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Título",
+              "widget": "input"
+            },
+            "display": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Display",
+              "widget": "input"
+            },
+            "body": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Cuerpo",
+              "widget": "input"
+            },
+            "sample": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Muestra",
+              "widget": "input"
+            }
+          },
+          "required": [
+            "title",
+            "display",
+            "body",
+            "sample"
+          ],
+          "additionalProperties": false,
+          "title": "Tipografía"
+        },
+        "icons": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Título",
+              "widget": "input"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Texto",
+              "widget": "textarea"
+            }
+          },
+          "required": [
+            "title",
+            "text"
+          ],
+          "additionalProperties": false,
+          "title": "Iconos"
+        },
+        "downloads": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Título",
+              "widget": "input"
+            },
+            "intro": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Intro",
+              "widget": "textarea"
+            }
+          },
+          "required": [
+            "title",
+            "intro"
+          ],
+          "additionalProperties": false,
+          "title": "Descargas"
+        }
+      },
+      "required": [
+        "metaTitle",
+        "metaDescription",
+        "title",
+        "intro",
+        "backHome",
+        "logo",
+        "clearSpace",
+        "usage",
+        "colors",
+        "type",
+        "icons",
+        "downloads"
+      ],
+      "additionalProperties": false,
+      "title": "Manual de marca",
+      "description": "/[lang]/marca (noindex)."
+    }
+  },
+  "required": [
+    "meta",
+    "nav",
+    "hero",
+    "problem",
+    "authority",
+    "services",
+    "faq",
+    "contact",
+    "footer",
+    "about",
+    "brandManual"
+  ],
+  "additionalProperties": false,
+  "title": "Contenido del sitio"
+}

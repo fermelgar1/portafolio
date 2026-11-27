@@ -14,7 +14,7 @@ npm run build    # genera /out (HTML estático)
 | Negocio, contacto, ubicación, redes, dominio, rutas | `src/config/site.config.ts` |
 | Colores / radios (variables CSS → Tailwind) | `src/config/theme.config.ts` |
 | JSON-LD (Person, ProfessionalService, WebSite, FAQPage) | `src/config/schema.config.ts` |
-| Textos por idioma | `src/content/{es,en}.ts` |
+| Textos por idioma | `content/{es,en}.json` (esquema zod en `src/content/schema.ts`; `npm run content` valida y genera `content/schema.json`) |
 
 Generado en build: `/llms.txt`, `/llms-full.txt`, `/robots.txt`, `/sitemap.xml` (con hreflang).
 
