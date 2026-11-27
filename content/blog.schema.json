@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "title": "Título",
+      "widget": "input"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "title": "Descripción",
+      "description": "Meta descripción y resumen en el índice.",
+      "widget": "textarea"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+      "title": "Fecha de publicación",
+      "description": "AAAA-MM-DD",
+      "widget": "date"
+    },
+    "updated": {
+      "title": "Última actualización",
+      "description": "AAAA-MM-DD",
+      "widget": "date",
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "draft": {
+      "default": false,
+      "title": "Borrador",
+      "description": "No se publica ni aparece en el sitemap.",
+      "type": "boolean"
+    },
+    "tags": {
+      "title": "Etiquetas",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "date"
+  ],
+  "additionalProperties": false,
+  "title": "Entrada del blog"
+}

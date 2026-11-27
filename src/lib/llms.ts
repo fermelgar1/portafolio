@@ -4,7 +4,8 @@
  */
 
 import { getContent } from "@/content";
-import { absoluteUrl, defaultLocale, locales, routeUrl, siteConfig } from "@/config/site.config";
+import { demoteHeadings, getPosts } from "@/content/blog";
+import { absoluteUrl, defaultLocale, locales, postUrl, routeUrl, siteConfig } from "@/config/site.config";
 
 function essentials() {
   const content = getContent(defaultLocale);
@@ -44,6 +45,7 @@ function links() {
     const c = getContent(locale);
     lines.push(`- [Sitio Web (${locale})](${routeUrl("home", locale)}): página principal en ${locale}`);
     lines.push(`- [${c.nav.about} (${locale})](${routeUrl("about", locale)}): ${c.about.metaTitle}`);
+    lines.push(`- [${c.nav.blog} (${locale})](${routeUrl("blog", locale)}): ${c.blog.metaDescription}`);
   }
   if (siteConfig.caseStudyPath) lines.push(`- [Caso de Estudio](${absoluteUrl(siteConfig.caseStudyPath)}): proyecto documentado`);
   lines.push(`- [Versión extendida](${absoluteUrl("/llms-full.txt")}): servicios, autoridad y FAQ completos en todos los idiomas`);
@@ -77,6 +79,16 @@ export function buildLlmsFullTxt() {
 
     lines.push("", `### ${c.faq.title}`);
     for (const faq of c.faq.items) lines.push("", `Q: ${faq.question}`, `A: ${faq.answer}`);
+
+    const posts = getPosts(locale);
+    if (posts.length) {
+      lines.push("", `### ${c.blog.title}`);
+      for (const post of posts) {
+        lines.push("", `#### [${post.title}](${postUrl(locale, post.slug)})`, "", `> ${post.description}`, "");
+        lines.push(`${c.blog.published}: ${post.date}${post.updated ? ` · ${c.blog.updated}: ${post.updated}` : ""}`);
+        lines.push("", demoteHeadings(post.body, 3));
+      }
+    }
   }
 
   lines.push(...links(), "");
