@@ -13,7 +13,7 @@ Next.js 16 App Router con `output: "export"` (SSG puro, sin servidor) + Tailwind
 - `src/config/site.config.ts` — negocio, contacto, ubicación, redes, `routes` (alimenta sitemap/llms), helpers `localizedUrl`, `whatsappHref`
 - `src/config/theme.config.ts` — colores → variables `--theme-*` inyectadas en `<head>` → utilidades Tailwind (`bg-surface`, `text-ink`, `bg-brand`…) definidas en `src/app/globals.css`
 - `src/config/schema.config.ts` — grafo JSON-LD (`businessType` cambia a Dentist/MedicalClinic para Sitio B)
-- `src/content/{es,en}.ts` — textos; forma definida en `src/content/types.ts`
+- `content/{es,en}.json` — textos (los edita el CMS); esquema zod en `src/content/schema.ts` (tipos vía `z.infer`), validado al cargar en `src/content/index.ts` y por `npm run content` (prebuild, genera `content/schema.json`). `cms.config.json` = contrato con `fermelgar1/cms`
 - `src/lib/llms.ts` — genera `/llms.txt` y `/llms-full.txt` (route handlers `force-static`)
 - `src/app/[lang]/` — root layout + página por idioma; `src/app/(root)/` — `/` redirige a `/es/`
 - `src/components/` — secciones semánticas; Server Components por defecto. Único client component: `ContactForm`.
@@ -21,13 +21,13 @@ Next.js 16 App Router con `output: "export"` (SSG puro, sin servidor) + Tailwind
 ## Reglas
 - Nada de features que requieran servidor (Server Actions, cookies, headers, rewrites, `next/image` con loader por defecto).
 - Un solo `<h1>` por página; secciones con `Section` (h2 + aria-labelledby).
-- Textos nunca hardcodeados en componentes: van en `src/content`.
+- Textos nunca hardcodeados en componentes: van en `content/*.json`.
 - No inventar métricas ni datos del negocio; dejar `TODO`.
 - Mínimo JS en cliente (p. ej. acordeón con `<details>`).
 
 ## Eficiencia de tokens (obligatorio)
 - **Agentes/subagentes: NO usar** salvo que el usuario lo pida. El repo es pequeño; buscar con `grep`/`find` directo. Si se pide uno, usar `model: haiku` para búsquedas y darle un prompt cerrado con el formato de respuesta esperado.
-- **Leer lo mínimo:** `grep -n` antes de `Read`; usar `offset/limit` en archivos largos; no releer un archivo tras editarlo; no leer `es.ts` y `en.ts` completos si basta uno (misma forma, ver `types.ts`).
+- **Leer lo mínimo:** `grep -n` antes de `Read`; usar `offset/limit` en archivos largos; no releer un archivo tras editarlo; no leer `es.json` y `en.json` completos si basta uno (misma forma, ver `schema.ts`); no leer `content/schema.json` (generado).
 - **No leer:** `node_modules` (salvo `grep` puntual en `node_modules/next/dist/docs/` ante dudas de API), `out/`, `.next/`, `package-lock.json`, el Google Doc del plan (su alcance ya está en los issues).
 - **Salidas de comandos recortadas:** `npm run build 2>&1 | tail -15`, `npm run lint 2>&1 | tail -5`, `git log --oneline -5`. Nunca volcar HTML de `out/`; usar `grep -c`/`grep -o`.
 - **Paralelizar** llamadas independientes en un solo turno; agrupar ediciones mecánicas en un solo comando.

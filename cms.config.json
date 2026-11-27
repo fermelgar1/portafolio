@@ -1,0 +1,34 @@
+{
+  "$comment": "Contrato con fermelgar1/cms: qué archivos edita el CMS y con qué esquema. Campos, etiquetas y widgets salen de content/schema.json (generado desde src/content/schema.ts con `npm run content`).",
+  "version": 1,
+  "site": {
+    "id": "portafolio",
+    "repo": "fermelgar1/portafolio",
+    "branch": "main"
+  },
+  "locales": ["es", "en"],
+  "defaultLocale": "es",
+  "collections": [
+    {
+      "name": "content",
+      "label": "Contenido del sitio",
+      "type": "singleton",
+      "path": "content/{locale}.json",
+      "schema": "content/schema.json",
+      "i18n": true,
+      "groups": [
+        { "field": "meta", "label": "Metadatos" },
+        { "field": "nav", "label": "Navegación" },
+        { "field": "hero", "label": "Hero" },
+        { "field": "problem", "label": "Problema vs solución" },
+        { "field": "authority", "label": "Autoridad y experiencia" },
+        { "field": "services", "label": "Servicios" },
+        { "field": "faq", "label": "Preguntas frecuentes" },
+        { "field": "contact", "label": "Contacto" },
+        { "field": "footer", "label": "Pie de página" },
+        { "field": "about", "label": "Sobre mí" },
+        { "field": "brandManual", "label": "Manual de marca" }
+      ]
+    }
+  ]
+}
