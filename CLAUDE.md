@@ -14,6 +14,7 @@ Next.js 16 App Router con `output: "export"` (SSG puro, sin servidor) + Tailwind
 - `src/config/theme.config.ts` — colores → variables `--theme-*` inyectadas en `<head>` → utilidades Tailwind (`bg-surface`, `text-ink`, `bg-brand`…) definidas en `src/app/globals.css`
 - `src/config/schema.config.ts` — grafo JSON-LD (`businessType` cambia a Dentist/MedicalClinic para Sitio B)
 - `content/{es,en}.json` — textos (los edita el CMS); esquema zod en `src/content/schema.ts` (tipos vía `z.infer`), validado al cargar en `src/content/index.ts` y por `npm run content` (prebuild, genera `content/schema.json`). `cms.config.json` = contrato con `fermelgar1/cms`
+- `content/blog/{es,en}/{slug}.md` — blog (frontmatter zod en `src/content/blog.ts` → `content/blog.schema.json`; Markdown GFM sin HTML crudo); rutas `[lang]/blog` y `[lang]/blog/[slug]`, entradas en sitemap/llms-full
 - `src/lib/llms.ts` — genera `/llms.txt` y `/llms-full.txt` (route handlers `force-static`)
 - `src/app/[lang]/` — root layout + página por idioma; `src/app/(root)/` — `/` redirige a `/es/`
 - `src/components/` — secciones semánticas; Server Components por defecto. Único client component: `ContactForm`.

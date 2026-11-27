@@ -10,6 +10,7 @@
     "faq": "Preguntas",
     "contact": "Diagnóstico",
     "about": "Sobre mí",
+    "blog": "Blog",
     "skipToContent": "Saltar al contenido",
     "switchLanguage": "Cambiar idioma"
   },
@@ -217,6 +218,18 @@
     "location": "Estoy en Arandas, Jalisco, México. Trabajo de forma presencial en Arandas y Los Altos de Jalisco, y de forma remota con negocios en Guadalajara, Estados Unidos y Canadá (en español o en inglés).",
     "elsewhereTitle": "Perfiles oficiales",
     "cta": "Agendar diagnóstico gratuito"
+  },
+  "blog": {
+    "metaTitle": "Blog · Fernando Melgar",
+    "metaDescription": "Guías prácticas sobre sitios web rápidos, SEO local y cómo aparecer en Google y en respuestas de IA para negocios en Los Altos de Jalisco.",
+    "eyebrow": "Blog",
+    "title": "Notas sobre visibilidad en Google",
+    "intro": "Guías cortas y prácticas para que tu negocio aparezca donde tus clientes te buscan.",
+    "readMore": "Leer artículo",
+    "published": "Publicado",
+    "updated": "Actualizado",
+    "backToBlog": "Volver al blog",
+    "empty": "Pronto publicaremos el primer artículo."
   },
   "brandManual": {
     "metaTitle": "Manual de marca · Fernando Melgar",
