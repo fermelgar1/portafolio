@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      # Imágenes del CMS: originales y variantes de sharp (inmutables, direccionadas por hash).
+      # restore-keys reutiliza la caché anterior aunque cambie el contenido.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/media
+          key: media-${{ hashFiles('content/**/*.json', 'content/blog/**/*.md', 'scripts/media.mjs') }}
+          restore-keys: media-
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          CMS_MEDIA_ORIGIN: ${{ vars.CMS_MEDIA_ORIGIN }}

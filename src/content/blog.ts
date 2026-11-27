@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { Marked } from "marked";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
+import { image } from "./image.ts";
 
 export const slugPattern = /^[a-z0-9-]+$/;
 
@@ -29,6 +30,7 @@ export const blogFrontmatterSchema = z
     updated: z.iso.date().optional().meta({ title: "Última actualización", description: "AAAA-MM-DD", widget: "date" }),
     draft: z.boolean().default(false).meta({ title: "Borrador", description: "No se publica ni aparece en el sitemap." }),
     tags: z.array(z.string().trim().min(1)).optional().meta({ title: "Etiquetas" }),
+    image: image("Portada", "Opcional. También og:image de la entrada (ideal 1200×630).").optional(),
   })
   .strict()
   .meta({ title: "Entrada del blog" });

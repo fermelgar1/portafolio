@@ -42,3 +42,7 @@ yarn-error.log*
 next-env.d.ts
 
 out/
+
+# imágenes del CMS (scripts/media.mjs)
+.cache/
+/public/media/

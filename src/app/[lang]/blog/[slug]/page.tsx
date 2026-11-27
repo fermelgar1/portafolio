@@ -17,6 +17,8 @@ import { buildPostGraph } from "@/config/schema.config";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { CmsImage } from "@/components/CmsImage";
+import { cmsOgImage } from "@/lib/media";
 
 /** Una página por entrada publicada (sin borradores) en cada idioma; el resto da 404. */
 export const dynamicParams = false;
@@ -36,7 +38,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
   if (!page) return {};
   const { post } = page;
   const url = postUrl(page.lang, slug);
-  const image = absoluteUrl(siteConfig.ogImage[page.lang]);
+  const image = post.image
+    ? cmsOgImage(post.image)
+    : { url: absoluteUrl(siteConfig.ogImage[page.lang]), width: 1200, height: 630 };
   return {
     title: post.title,
     description: post.description,
@@ -52,7 +56,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog/[slug
       modifiedTime: post.updated ?? post.date,
       authors: [siteConfig.person.name],
       tags: post.tags,
-      images: [{ url: image, width: 1200, height: 630 }],
+      images: [image],
     },
     twitter: { card: "summary_large_image", images: [image] },
   };
@@ -92,6 +96,14 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog/[
               )}
             </p>
           </header>
+          {post.image && (
+            <CmsImage
+              image={post.image}
+              sizes="(min-width: 768px) 728px, calc(100vw - 2.5rem)"
+              priority
+              className="mt-10 h-auto w-full rounded-xl border border-line"
+            />
+          )}
           {/* HTML generado en build desde Markdown validado; el HTML crudo se escapa (ver src/content/blog.ts). */}
           <div className="prose mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
         </article>

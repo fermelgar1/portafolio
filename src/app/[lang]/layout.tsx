@@ -5,6 +5,7 @@ import "../globals.css";
 import { getContent, hasLocale } from "@/content";
 import { absoluteUrl, localeTags, locales, routeAlternates, routeUrl, siteConfig } from "@/config/site.config";
 import { themeConfig, themeCssVariables } from "@/config/theme.config";
+import { cmsOgImage } from "@/lib/media";
 
 const sans = Geist({ variable: "--font-sans-family", subsets: ["latin"], display: "swap" });
 // Fuente display solo para h1/h2: un único peso (700) para no cargar de más.
@@ -26,7 +27,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = getContent(lang);
-  const ogImage = absoluteUrl(siteConfig.ogImage[lang]);
+  const ogImage = meta.ogImage
+    ? cmsOgImage(meta.ogImage)
+    : { url: absoluteUrl(siteConfig.ogImage[lang]), width: 1200, height: 630, alt: siteConfig.businessName };
   return {
     metadataBase: new URL(siteConfig.url),
     title: meta.title,
@@ -42,7 +45,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       url: routeUrl("home", lang),
       siteName: siteConfig.businessName,
       locale: localeTags[lang].og,
-      images: [{ url: ogImage, width: 1200, height: 630, alt: siteConfig.businessName }],
+      images: [ogImage],
     },
     twitter: { card: "summary_large_image", images: [ogImage] },
   };
