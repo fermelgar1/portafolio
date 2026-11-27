@@ -8,9 +8,11 @@ interface SiteHeaderProps {
   content: SiteContent;
   /** Página actual: las anclas apuntan a la home si no es "home" y el cambio de idioma va a la misma página. */
   current?: RouteId;
+  /** Destino del cambio de idioma si no es `current` en el otro idioma (p. ej. la traducción de una entrada). */
+  switchHref?: string;
 }
 
-export function SiteHeader({ locale, content, current = "home" }: SiteHeaderProps) {
+export function SiteHeader({ locale, content, current = "home", switchHref }: SiteHeaderProps) {
   const other = locales.find((l) => l !== locale) ?? locale;
   const home = current === "home" ? "" : pathOf("home", locale);
   const links = [
@@ -18,6 +20,7 @@ export function SiteHeader({ locale, content, current = "home" }: SiteHeaderProp
     { href: `${home}#metodo`, label: content.nav.method },
     { href: `${home}#faq`, label: content.nav.faq },
     { href: pathOf("about", locale), label: content.nav.about, active: current === "about" },
+    { href: pathOf("blog", locale), label: content.nav.blog, active: current === "blog" },
   ];
 
   return (
@@ -47,7 +50,7 @@ export function SiteHeader({ locale, content, current = "home" }: SiteHeaderProp
         </ul>
         <div className="flex items-center gap-3">
           <Link
-            href={pathOf(current, other)}
+            href={switchHref ?? pathOf(current, other)}
             hrefLang={localeTags[other].hreflang}
             lang={other}
             aria-label={`${content.nav.switchLanguage}: ${localeTags[other].label}`}

@@ -1,13 +1,14 @@
 /**
  * Generadores de datos estructurados Schema.org (JSON-LD).
  *
- * Sitio A (portafolio): Person + ProfessionalService + WebSite + FAQPage + OfferCatalog + ProfilePage.
+ * Sitio A (portafolio): Person + ProfessionalService + WebSite + FAQPage + OfferCatalog + ProfilePage + Blog/BlogPosting.
  * Sitio B (dental): reemplazar `businessType` por ["Dentist", "MedicalClinic"] y añadir
  * `openingHoursSpecification` y `medicalSpecialty` en `buildBusiness` (ver README).
  */
 
 import type { Faq, SiteContent } from "@/content";
-import { absoluteUrl, localeTags, localizedUrl, routeUrl, siteConfig, type Locale } from "./site.config";
+import type { BlogPost } from "@/content/blog";
+import { absoluteUrl, localeTags, localizedUrl, postUrl, routeUrl, siteConfig, type Locale } from "./site.config";
 
 type JsonLd = Record<string, unknown>;
 
@@ -163,6 +164,69 @@ export function buildAboutGraph(locale: Locale, content: SiteContent): JsonLd {
         inLanguage: localeTags[locale].hreflang,
         isPartOf: { "@id": ids.website },
         mainEntity: { "@id": ids.person },
+      },
+      buildWebSite(locale, content),
+      buildPerson(locale, content),
+      buildBusiness(locale, content),
+    ],
+  };
+}
+
+const blogId = (locale: Locale) => `${routeUrl("blog", locale)}#blog`;
+
+/** Grafo del índice /blog: Blog con sus BlogPosting resumidos. */
+export function buildBlogGraph(locale: Locale, content: SiteContent, posts: BlogPost[]): JsonLd {
+  const pageUrl = routeUrl("blog", locale);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": blogId(locale),
+        url: pageUrl,
+        name: content.blog.metaTitle,
+        description: content.blog.metaDescription,
+        inLanguage: localeTags[locale].hreflang,
+        isPartOf: { "@id": ids.website },
+        author: { "@id": ids.person },
+        publisher: { "@id": ids.business },
+        blogPost: posts.map((post) => ({
+          "@type": "BlogPosting",
+          "@id": `${postUrl(locale, post.slug)}#article`,
+          url: postUrl(locale, post.slug),
+          headline: post.title,
+          datePublished: post.date,
+          dateModified: post.updated ?? post.date,
+        })),
+      },
+      buildWebSite(locale, content),
+      buildPerson(locale, content),
+      buildBusiness(locale, content),
+    ],
+  };
+}
+
+/** Grafo de una entrada: BlogPosting (autor = Person, editor = negocio) dentro del Blog. */
+export function buildPostGraph(locale: Locale, content: SiteContent, post: BlogPost): JsonLd {
+  const url = postUrl(locale, post.slug);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        url,
+        mainEntityOfPage: url,
+        headline: post.title,
+        description: post.description,
+        datePublished: post.date,
+        dateModified: post.updated ?? post.date,
+        inLanguage: localeTags[locale].hreflang,
+        image: absoluteUrl(siteConfig.ogImage[locale]),
+        ...(post.tags?.length && { keywords: post.tags.join(", ") }),
+        author: { "@id": ids.person },
+        publisher: { "@id": ids.business },
+        isPartOf: { "@id": blogId(locale) },
       },
       buildWebSite(locale, content),
       buildPerson(locale, content),

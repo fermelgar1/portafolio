@@ -57,6 +57,7 @@ export const siteContentSchema = z
         faq: text("Preguntas"),
         contact: text("Contacto"),
         about: text("Sobre mí"),
+        blog: text("Blog"),
         skipToContent: text("Saltar al contenido"),
         switchLanguage: text("Cambiar idioma"),
       })
@@ -154,6 +155,20 @@ export const siteContentSchema = z
         cta: text("CTA"),
       })
       .meta({ title: "Sobre mí", description: "Página /sobre-mi (/about): entidad Person." }),
+    blog: z
+      .object({
+        metaTitle: text("Título SEO"),
+        metaDescription: longText("Meta descripción"),
+        eyebrow: text("Antetítulo"),
+        title: text("Título"),
+        intro: longText("Intro"),
+        readMore: text("Leer más"),
+        published: text("Publicado"),
+        updated: text("Actualizado"),
+        backToBlog: text("Volver al blog"),
+        empty: text("Sin entradas"),
+      })
+      .meta({ title: "Blog", description: "Textos del índice /blog y de cada entrada (los artículos están en content/blog/)." }),
     brandManual: z
       .object({
         metaTitle: text("Título SEO"),

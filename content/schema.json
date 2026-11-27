@@ -66,6 +66,12 @@
           "title": "Sobre mí",
           "widget": "input"
         },
+        "blog": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Blog",
+          "widget": "input"
+        },
         "skipToContent": {
           "type": "string",
           "minLength": 1,
@@ -85,6 +91,7 @@
         "faq",
         "contact",
         "about",
+        "blog",
         "skipToContent",
         "switchLanguage"
       ],
@@ -721,6 +728,86 @@
       "title": "Sobre mí",
       "description": "Página /sobre-mi (/about): entidad Person."
     },
+    "blog": {
+      "type": "object",
+      "properties": {
+        "metaTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título SEO",
+          "widget": "input"
+        },
+        "metaDescription": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Meta descripción",
+          "widget": "textarea"
+        },
+        "eyebrow": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Antetítulo",
+          "widget": "input"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título",
+          "widget": "input"
+        },
+        "intro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro",
+          "widget": "textarea"
+        },
+        "readMore": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Leer más",
+          "widget": "input"
+        },
+        "published": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Publicado",
+          "widget": "input"
+        },
+        "updated": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Actualizado",
+          "widget": "input"
+        },
+        "backToBlog": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Volver al blog",
+          "widget": "input"
+        },
+        "empty": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Sin entradas",
+          "widget": "input"
+        }
+      },
+      "required": [
+        "metaTitle",
+        "metaDescription",
+        "eyebrow",
+        "title",
+        "intro",
+        "readMore",
+        "published",
+        "updated",
+        "backToBlog",
+        "empty"
+      ],
+      "additionalProperties": false,
+      "title": "Blog",
+      "description": "Textos del índice /blog y de cada entrada (los artículos están en content/blog/)."
+    },
     "brandManual": {
       "type": "object",
       "properties": {
@@ -1019,6 +1106,7 @@
     "contact",
     "footer",
     "about",
+    "blog",
     "brandManual"
   ],
   "additionalProperties": false,

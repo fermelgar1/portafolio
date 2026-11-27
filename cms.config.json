@@ -27,8 +27,20 @@
         { "field": "contact", "label": "Contacto" },
         { "field": "footer", "label": "Pie de página" },
         { "field": "about", "label": "Sobre mí" },
+        { "field": "blog", "label": "Blog" },
         { "field": "brandManual", "label": "Manual de marca" }
       ]
+    },
+    {
+      "name": "blog",
+      "label": "Blog",
+      "type": "folder",
+      "path": "content/blog/{locale}",
+      "extension": "md",
+      "format": "frontmatter",
+      "schema": "content/blog.schema.json",
+      "slug": "{slug}",
+      "i18n": true
     }
   ]
 }

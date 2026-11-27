@@ -84,3 +84,28 @@ details[open] .faq-icon {
   background: var(--color-brand-200);
   color: var(--color-ink);
 }
+
+/* Cuerpo de las entradas del blog (HTML generado desde Markdown). */
+.prose {
+  font-size: var(--text-lead);
+  line-height: 1.75;
+  > * + * { margin-top: 1.25em; }
+  h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.25; margin-top: 2em; text-wrap: balance; }
+  h2 { font-size: var(--text-heading); }
+  h3 { font-size: 1.25em; }
+  a { color: var(--color-brand-700); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: var(--color-ink); }
+  ul, ol { padding-left: 1.5em; }
+  ul { list-style: disc; }
+  ol { list-style: decimal; }
+  li + li { margin-top: 0.4em; }
+  blockquote { border-left: 3px solid var(--color-brand-300); padding-left: 1em; color: var(--color-ink-muted); }
+  code { font-family: var(--font-mono); font-size: 0.875em; background: var(--color-surface-raised); border: 1px solid var(--color-line); border-radius: 4px; padding: 0.1em 0.35em; }
+  pre { overflow-x: auto; background: var(--color-surface-raised); border: 1px solid var(--color-line); border-radius: var(--radius-card); padding: 1em; }
+  pre code { border: 0; padding: 0; background: none; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9em; display: block; overflow-x: auto; }
+  th, td { border-bottom: 1px solid var(--color-line); padding: 0.5em 0.75em; text-align: left; }
+  th { font-weight: 600; }
+  img { max-width: 100%; height: auto; border-radius: var(--radius-card); }
+  hr { border-color: var(--color-line); }
+}

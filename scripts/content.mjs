@@ -1,31 +1,52 @@
 /**
- * Valida `content/{locale}.json` contra el esquema zod y genera `content/schema.json`
- * (JSON Schema que consume el CMS para construir formularios). Corre en `prebuild`.
+ * Valida el contenido contra los esquemas zod y genera los JSON Schema que consume
+ * el CMS para construir formularios. Corre en `prebuild`.
+ *   - `content/{locale}.json`           → `content/schema.json`
+ *   - `content/blog/{locale}/{slug}.md` → `content/blog.schema.json` (frontmatter)
  *
  *   npm run content
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { z } from "zod";
 import { siteContentSchema } from "../src/content/schema.ts";
+import { blogFrontmatterSchema, loadPosts } from "../src/content/blog.ts";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), "utf8"));
 const cms = read("cms.config.json");
 
-let failed = false;
-for (const collection of cms.collections) {
-  for (const locale of cms.locales) {
+const validators = {
+  content(locale, collection) {
     const path = collection.path.replace("{locale}", locale);
     const result = siteContentSchema.safeParse(read(path));
-    if (result.success) console.log(`✓ ${path}`);
-    else {
+    if (!result.success) throw new Error(`${path}\n${z.prettifyError(result.error)}`);
+    return [path];
+  },
+  blog(locale) {
+    return loadPosts(locale).map((p) => `content/blog/${locale}/${p.slug}.md${p.draft ? " (borrador)" : ""}`);
+  },
+};
+
+let failed = false;
+for (const collection of cms.collections) {
+  const validate = validators[collection.name];
+  if (!validate) throw new Error(`cms.config.json: colección sin validador: ${collection.name}`);
+  for (const locale of cms.locales) {
+    try {
+      for (const path of validate(locale, collection)) console.log(`✓ ${path}`);
+    } catch (error) {
       failed = true;
-      console.error(`✗ ${path}\n${z.prettifyError(result.error)}`);
+      console.error(`✗ ${error.message}`);
     }
   }
 }
 if (failed) process.exit(1);
 
-const schema = z.toJSONSchema(siteContentSchema, { target: "draft-2020-12" });
-writeFileSync(new URL("content/schema.json", root), JSON.stringify(schema, null, 2) + "\n");
-console.log("✓ content/schema.json");
+const write = (path, schema, options = {}) => {
+  const json = z.toJSONSchema(schema, { target: "draft-2020-12", ...options });
+  writeFileSync(new URL(path, root), JSON.stringify(json, null, 2) + "\n");
+  console.log(`✓ ${path}`);
+};
+write("content/schema.json", siteContentSchema);
+// `io: "input"`: `draft` tiene default, así que es opcional en el archivo.
+write("content/blog.schema.json", blogFrontmatterSchema, { io: "input" });

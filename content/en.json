@@ -10,6 +10,7 @@
     "faq": "FAQ",
     "contact": "Free audit",
     "about": "About",
+    "blog": "Blog",
     "skipToContent": "Skip to content",
     "switchLanguage": "Switch language"
   },
@@ -216,6 +217,18 @@
     "location": "Based in Arandas, Jalisco, Mexico. Available for remote projects across the U.S. and Canada in English or Spanish, and on-site in Jalisco.",
     "elsewhereTitle": "Official profiles",
     "cta": "Book a free audit"
+  },
+  "blog": {
+    "metaTitle": "Blog · Fernando Melgar",
+    "metaDescription": "Practical guides on fast websites, local SEO and showing up on Google and in AI answers for small businesses.",
+    "eyebrow": "Blog",
+    "title": "Notes on search visibility",
+    "intro": "Short, practical guides to help your business show up where customers are looking.",
+    "readMore": "Read article",
+    "published": "Published",
+    "updated": "Updated",
+    "backToBlog": "Back to blog",
+    "empty": "The first article is coming soon."
   },
   "brandManual": {
     "metaTitle": "Brand guidelines · Fernando Melgar",

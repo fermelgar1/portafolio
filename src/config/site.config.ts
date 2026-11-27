@@ -94,6 +94,8 @@ export const siteConfig = {
   routes: {
     home: { path: { es: "", en: "" }, priority: 1, changeFrequency: "monthly" },
     about: { path: { es: "sobre-mi", en: "about" }, priority: 0.8, changeFrequency: "monthly" },
+    /** Índice del blog; las entradas (`blog/{slug}`) salen de `content/blog/` (ver `src/content/blog.ts`). */
+    blog: { path: { es: "blog", en: "blog" }, priority: 0.7, changeFrequency: "weekly" },
   } satisfies Record<string, Route>,
 
   /** Ruta del caso de estudio (se activa en la Fase 4). */
@@ -146,4 +148,23 @@ export function routeBySlug(locale: Locale, slug: string) {
   return (Object.keys(siteConfig.routes) as RouteId[]).find(
     (id) => id !== "home" && siteConfig.routes[id].path[locale] === slug,
   );
+}
+
+/** Ruta relativa de una entrada del blog (`/es/blog/{slug}/`). */
+export function postPath(locale: Locale, slug: string) {
+  return `${routePath("blog", locale)}${slug}/`;
+}
+
+/** URL canónica de una entrada del blog. */
+export function postUrl(locale: Locale, slug: string) {
+  return localizedUrl(locale, `${siteConfig.routes.blog.path[locale]}/${slug}`);
+}
+
+/** hreflang → URL de las traducciones existentes de una entrada (x-default: idioma por defecto o el primero). */
+export function postAlternates(slug: string, available: readonly Locale[]) {
+  const fallback = available.includes(defaultLocale) ? defaultLocale : available[0];
+  return {
+    ...Object.fromEntries(available.map((l) => [localeTags[l].hreflang, postUrl(l, slug)])),
+    ...(fallback && { "x-default": postUrl(fallback, slug) }),
+  };
 }
