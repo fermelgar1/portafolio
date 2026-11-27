@@ -6,5 +6,25 @@ draft: false
 tags: []
 ---
 
-esye es el contenidpfisdnvslk <h2>tituto</h2></br>
-<p>el segunco parrafo y aqui un <a hrfe="pagina.com">yn link</a></p>
+Este es el primer párrafo del artículo de prueba, escrito desde el CMS.
+
+## Un subtítulo
+
+Este es el segundo párrafo, con **negritas**, *cursivas* y un [enlace de prueba](https://example.com).
+
+### Una lista
+
+- Primer punto
+- Segundo punto
+- Tercer punto
+
+### Una tabla
+
+| Campo | Valor |
+| --- | --- |
+| Origen | CMS |
+| Formato | Markdown |
+
+> Una cita para ver cómo se muestra.
+
+Y un poco de `código en línea` al final.
