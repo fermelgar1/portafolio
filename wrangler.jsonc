@@ -9,6 +9,10 @@
     { "pattern": "www.fernandomelgar.dev", "custom_domain": true }
   ],
   "workers_dev": false,
+  // Ramas no productivas (p. ej. `cms-preview` del CMS) → URL de preview en <rama>-portafolio.<subdominio>.workers.dev.
+  "preview_urls": true,
+  // Requerido por `npx wrangler preview` (deploy de ramas no productivas en Workers Builds); vacío = misma config.
+  "previews": {},
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page"
