@@ -2,7 +2,7 @@
  * Imágenes del CMS → archivos estáticos optimizados. Corre en `prebuild` y `predev`.
  *
  * 1. Recorre `content/{locale}.json` y el frontmatter del blog guiado por el JSON Schema:
- *    toma cada campo con `widget: "image"`.
+ *    toma cada campo con `widget: "image"`, más las imágenes del cuerpo Markdown (`![alt](url)`).
  * 2. Valida que la URL sea `${CMS_MEDIA_ORIGIN}/media/…` (si no, falla el build).
  * 3. Descarga a `.cache/media/src/` (las URLs son inmutables: si ya está, no se vuelve a bajar).
  * 4. Genera con sharp AVIF/WebP en varios anchos + un JPEG para og:image en `.cache/media/out/`
@@ -17,7 +17,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, 
 import sharp from "sharp";
 import { z } from "zod";
 import { siteContentSchema } from "../src/content/schema.ts";
-import { blogFrontmatterSchema, loadPosts } from "../src/content/blog.ts";
+import { blogFrontmatterSchema, bodyImageUrls, loadPosts } from "../src/content/blog.ts";
 
 const root = new URL("../", import.meta.url);
 const path = (p) => new URL(p, root).pathname;
@@ -52,7 +52,11 @@ for (const locale of cms.locales) {
   const file = `content/${locale}.json`;
   collect(contentSchema, JSON.parse(readFileSync(path(file), "utf8")), file, refs);
   // Incluye borradores: así se validan antes de publicarse.
-  for (const post of loadPosts(locale)) collect(blogSchema, post, `content/blog/${locale}/${post.slug}.md`, refs);
+  for (const post of loadPosts(locale)) {
+    const where = `content/blog/${locale}/${post.slug}.md`;
+    collect(blogSchema, post, where, refs);
+    for (const url of bodyImageUrls(post.body)) refs.push({ url, where: `${where} (cuerpo)` });
+  }
 }
 
 const urls = [...new Set(refs.map((r) => r.url))];

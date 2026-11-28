@@ -4,7 +4,8 @@
  */
 
 import { getContent } from "@/content";
-import { demoteHeadings, getPosts } from "@/content/blog";
+import { demoteHeadings, getPosts, replaceImageUrls } from "@/content/blog";
+import { getMedia } from "@/lib/media";
 import { absoluteUrl, defaultLocale, locales, postUrl, routeUrl, siteConfig } from "@/config/site.config";
 
 function essentials() {
@@ -86,7 +87,9 @@ export function buildLlmsFullTxt() {
       for (const post of posts) {
         lines.push("", `#### [${post.title}](${postUrl(locale, post.slug)})`, "", `> ${post.description}`, "");
         lines.push(`${c.blog.published}: ${post.date}${post.updated ? ` · ${c.blog.updated}: ${post.updated}` : ""}`);
-        lines.push("", demoteHeadings(post.body, 3));
+        // Imágenes con la URL del propio sitio (WebP optimizado), no la del CMS.
+        const body = replaceImageUrls(post.body, (url) => absoluteUrl(getMedia(url).src));
+        lines.push("", demoteHeadings(body, 3));
       }
     }
   }
