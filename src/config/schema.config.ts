@@ -8,6 +8,7 @@
 
 import type { Faq, SiteContent } from "@/content";
 import type { BlogPost } from "@/content/blog";
+import { cmsOgImage } from "@/lib/media";
 import { absoluteUrl, localeTags, localizedUrl, postUrl, routeUrl, siteConfig, type Locale } from "./site.config";
 
 type JsonLd = Record<string, unknown>;
@@ -222,7 +223,7 @@ export function buildPostGraph(locale: Locale, content: SiteContent, post: BlogP
         datePublished: post.date,
         dateModified: post.updated ?? post.date,
         inLanguage: localeTags[locale].hreflang,
-        image: absoluteUrl(siteConfig.ogImage[locale]),
+        image: post.image ? cmsOgImage(post.image).url : absoluteUrl(siteConfig.ogImage[locale]),
         ...(post.tags?.length && { keywords: post.tags.join(", ") }),
         author: { "@id": ids.person },
         publisher: { "@id": ids.business },

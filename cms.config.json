@@ -8,6 +8,7 @@
   },
   "locales": ["es", "en"],
   "defaultLocale": "es",
+  "preview": { "branch": "cms-preview" },
   "collections": [
     {
       "name": "content",

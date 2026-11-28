@@ -4,6 +4,7 @@
  * consume (vía `content/schema.json`, `npm run content:schema`) para generar formularios.
  */
 import { z } from "zod";
+import { image } from "./image.ts";
 
 /** Texto obligatorio (no vacío). */
 const text = (title: string, description?: string, widget: "input" | "textarea" = "input") =>
@@ -48,6 +49,7 @@ export const siteContentSchema = z
         title: text("Título SEO"),
         description: longText("Meta descripción"),
         tagline: longText("Tagline", "Propuesta de valor en una oración (llms.txt)."),
+        ogImage: image("Imagen para redes (og:image)", "Opcional. Ideal 1200×630; si falta se usa la imagen por defecto del sitio.").optional(),
       })
       .meta({ title: "Metadatos" }),
     nav: z
@@ -69,6 +71,7 @@ export const siteContentSchema = z
         subtitle: longText("Subtítulo"),
         primaryCta: text("CTA principal"),
         secondaryCta: text("CTA secundario"),
+        image: image("Imagen", "Opcional. Se muestra bajo los CTA (imagen principal, LCP).").optional(),
       })
       .meta({ title: "Hero" }),
     problem: z
@@ -131,6 +134,7 @@ export const siteContentSchema = z
         metaDescription: longText("Meta descripción"),
         eyebrow: text("Antetítulo", "Va sobre el h1 (el h1 es el nombre)."),
         lead: longText("Intro", "Primera persona; también Person.description y llms.txt."),
+        photo: image("Foto", "Opcional. Retrato cuadrado; también og:image de la página.").optional(),
         bioTitle: text("Título bio"),
         bio: list("Bio (párrafos)", longText("Párrafo")),
         hobbiesTitle: text("Título hobbies"),

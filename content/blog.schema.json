@@ -46,6 +46,31 @@
         "type": "string",
         "minLength": 1
       }
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "src": {
+          "type": "string",
+          "format": "uri",
+          "title": "Imagen",
+          "widget": "image"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Texto alternativo",
+          "description": "Describe la imagen (accesibilidad y SEO).",
+          "widget": "input"
+        }
+      },
+      "required": [
+        "src",
+        "alt"
+      ],
+      "additionalProperties": false,
+      "title": "Portada",
+      "description": "Opcional. También og:image de la entrada (ideal 1200×630)."
     }
   },
   "required": [

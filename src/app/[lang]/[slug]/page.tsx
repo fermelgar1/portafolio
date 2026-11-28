@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CmsImage } from "@/components/CmsImage";
+import { cmsOgImage } from "@/lib/media";
 import { getContent, hasLocale } from "@/content";
 import {
   absoluteUrl,
@@ -37,7 +39,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">):
   if (!page) return {};
   const { about } = page.content;
   const url = routeUrl("about", page.lang);
-  const image = absoluteUrl(siteConfig.person.photo || siteConfig.ogImage[page.lang]);
+  const image = about.photo
+    ? cmsOgImage(about.photo)
+    : { url: absoluteUrl(siteConfig.person.photo || siteConfig.ogImage[page.lang]), alt: siteConfig.person.name };
   return {
     title: about.metaTitle,
     description: about.metaDescription,
@@ -49,7 +53,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">):
       url,
       siteName: siteConfig.businessName,
       locale: localeTags[page.lang].og,
-      images: [{ url: image, alt: siteConfig.person.name }],
+      images: [image],
     },
     twitter: { card: "summary_large_image", images: [image] },
   };
@@ -71,7 +75,14 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/[slug]">)
       <main id="contenido" className="flex-1">
         <section aria-labelledby="about-title" className="border-b border-line bg-surface-raised">
           <div className="mx-auto flex max-w-4xl flex-col items-center gap-8 px-5 py-20 text-center sm:py-24">
-            {person.photo && (
+            {t.photo ? (
+              <CmsImage
+                image={t.photo}
+                sizes="(min-width: 640px) 192px, 160px"
+                priority
+                className="size-40 rounded-full border border-line object-cover sm:size-48"
+              />
+            ) : person.photo && (
               // eslint-disable-next-line @next/next/no-img-element -- export estático sin optimizador de imágenes
               <img
                 src={person.photo}

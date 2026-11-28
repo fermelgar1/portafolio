@@ -1,5 +1,6 @@
 import type { SiteContent } from "@/content";
 import { contactHref, type Locale } from "@/config/site.config";
+import { CmsImage } from "./CmsImage";
 
 export function HeroSection({ locale, content }: { locale: Locale; content: SiteContent }) {
   const { hero } = content;
@@ -33,6 +34,14 @@ export function HeroSection({ locale, content }: { locale: Locale; content: Site
             {hero.secondaryCta}
           </a>
         </div>
+        {hero.image && (
+          <CmsImage
+            image={hero.image}
+            sizes="(min-width: 896px) 856px, calc(100vw - 2.5rem)"
+            priority
+            className="mx-auto mt-14 h-auto w-full rounded-2xl border border-line"
+          />
+        )}
       </div>
     </section>
   );
