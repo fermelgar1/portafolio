@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getContent, hasLocale } from "@/content";
-import { formatDate, getPost, getPosts, postLocales } from "@/content/blog";
+import { formatDate, getPost, getPosts, postLocales, renderPost } from "@/content/blog";
 import {
   absoluteUrl,
   localeTags,
@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: PageProps<"/[lang]/blog/[
             />
           )}
           {/* HTML generado en build desde Markdown validado; el HTML crudo se escapa (ver src/content/blog.ts). */}
-          <div className="prose mt-10" dangerouslySetInnerHTML={{ __html: post.html }} />
+          <div className="prose mt-10" dangerouslySetInnerHTML={{ __html: renderPost(post) }} />
         </article>
       </main>
       <SiteFooter content={content} locale={page.lang} />
