@@ -205,6 +205,35 @@
         "body": "Five years of hands-on customer service and operations management at Cervecería Chapultepec and Vinícola Santa Bárbara."
       }
     ],
+    "projectsTitle": "Projects",
+    "projectsIntro": "What I'm building right now, beyond websites.",
+    "projectsRepoCta": "View code on GitHub",
+    "projects": [
+      {
+        "id": "elevenlabs-voice-api",
+        "title": "ElevenLabs Voice & API Integration Prototype",
+        "summary": "End-to-end conversational voice agent built in Python and FastAPI, connecting ElevenLabs' voice APIs with external webhooks and business tools to automate customer workflows.",
+        "status": "In Progress",
+        "featured": true,
+        "details": [
+          {
+            "label": "What it does",
+            "body": "Connects ElevenLabs conversational audio models (ElevenAPI / ElevenAgents) with custom Python webhook endpoints to handle real-time tool calling, data lookups, and automated customer actions."
+          },
+          {
+            "label": "Engineering focus",
+            "body": "Built with clean REST architecture, structured error handling, timeout resilience, and modular API adapters ready for production customer environments."
+          }
+        ],
+        "tags": [
+          "Python",
+          "FastAPI",
+          "ElevenLabs API",
+          "Webhooks",
+          "REST APIs"
+        ]
+      }
+    ],
     "capabilitiesTitle": "What I do",
     "capabilities": [
       "Fast, conversion-focused websites (Next.js, React, Angular)",

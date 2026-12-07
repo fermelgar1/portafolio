@@ -739,6 +739,118 @@
           },
           "title": "Experiencia"
         },
+        "projectsTitle": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Título proyectos",
+          "widget": "input"
+        },
+        "projectsIntro": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Intro proyectos",
+          "widget": "textarea"
+        },
+        "projectsRepoCta": {
+          "type": "string",
+          "minLength": 1,
+          "title": "CTA repositorio",
+          "widget": "input"
+        },
+        "projects": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$",
+                "title": "ID",
+                "description": "Slug estable (kebab-case); ancla y @id en JSON-LD."
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Título",
+                "widget": "input"
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Resumen",
+                "widget": "textarea",
+                "description": "1–2 líneas."
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1,
+                "title": "Estado",
+                "widget": "input",
+                "description": "Opcional. Badge visible, p. ej. \"En desarrollo\" / \"In Progress\"."
+              },
+              "featured": {
+                "title": "Destacado",
+                "type": "boolean"
+              },
+              "details": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "title": "Etiqueta",
+                      "widget": "input"
+                    },
+                    "body": {
+                      "type": "string",
+                      "minLength": 1,
+                      "title": "Texto",
+                      "widget": "textarea"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "body"
+                  ],
+                  "additionalProperties": false,
+                  "title": "Detalle"
+                },
+                "title": "Detalles"
+              },
+              "tags": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "title": "Elemento",
+                  "widget": "input"
+                },
+                "title": "Stack / tecnologías"
+              },
+              "repoUrl": {
+                "title": "Repositorio",
+                "description": "Opcional. URL pública (GitHub); vacío = sin enlace.",
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "summary",
+              "details",
+              "tags"
+            ],
+            "additionalProperties": false,
+            "title": "Proyecto"
+          },
+          "title": "Proyectos (el primero se muestra arriba)"
+        },
         "capabilitiesTitle": {
           "type": "string",
           "minLength": 1,
@@ -792,6 +904,10 @@
         "hobbies",
         "experienceTitle",
         "experience",
+        "projectsTitle",
+        "projectsIntro",
+        "projectsRepoCta",
+        "projects",
         "capabilitiesTitle",
         "capabilities",
         "locationTitle",
