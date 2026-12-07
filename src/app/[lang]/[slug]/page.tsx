@@ -15,6 +15,7 @@ import {
 import { buildAboutGraph } from "@/config/schema.config";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
+import { ProjectsList } from "@/components/ProjectsList";
 import { Section } from "@/components/Section";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -133,10 +134,12 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/[slug]">)
           </ol>
         </Section>
 
-        <Section id="ayuda" title={t.capabilitiesTitle} className="bg-surface-raised">
+        <ProjectsList about={t} className="bg-surface-raised" />
+
+        <Section id="ayuda" title={t.capabilitiesTitle}>
           <ul className="mx-auto grid max-w-3xl gap-3 sm:grid-cols-2">
             {t.capabilities.map((c) => (
-              <li key={c} className="flex gap-3 rounded-card border border-line bg-surface p-4">
+              <li key={c} className="flex gap-3 rounded-card border border-line bg-surface-raised p-4">
                 <Icon name="check" className="mt-0.5 size-5 shrink-0 text-accent" />
                 <span>{c}</span>
               </li>
@@ -144,7 +147,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/[slug]">)
           </ul>
         </Section>
 
-        <Section id="ubicacion" title={t.locationTitle} intro={t.location}>
+        <Section id="ubicacion" title={t.locationTitle} intro={t.location} className="bg-surface-raised">
           <div className="text-center">
             <h3 className="text-lg font-bold">{t.elsewhereTitle}</h3>
             <ul className="mt-4 flex flex-wrap justify-center gap-4">

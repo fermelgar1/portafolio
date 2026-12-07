@@ -75,6 +75,12 @@ export function buildLlmsFullTxt() {
 
     lines.push("", `### ${c.about.experienceTitle}`);
     lines.push(...c.about.experience.map((e) => `- ${e.period}: ${e.role}, ${e.org}. ${e.body}`));
+    lines.push("", `### ${c.about.projectsTitle}`);
+    lines.push(
+      ...c.about.projects.map(
+        (p) => `- ${p.title}${p.status ? ` (${p.status})` : ""}: ${p.summary} Stack: ${p.tags.join(", ")}.${p.repoUrl ? ` ${p.repoUrl}` : ""}`,
+      ),
+    );
     lines.push("", `### ${c.about.capabilitiesTitle}`, ...c.about.capabilities.map((x) => `- ${x}`));
     lines.push("", `### ${c.about.hobbiesTitle}`, ...c.about.hobbies);
 

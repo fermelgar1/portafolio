@@ -42,6 +42,28 @@ export const servicePackageSchema = z
   .refine((p) => p.priceTo >= p.priceFrom, { message: "priceTo debe ser ≥ priceFrom", path: ["priceTo"] })
   .meta({ title: "Paquete" });
 
+export const projectSchema = z
+  .object({
+    id: z
+      .string()
+      .regex(/^[a-z0-9-]+$/)
+      .meta({ title: "ID", description: "Slug estable (kebab-case); ancla y @id en JSON-LD." }),
+    title: text("Título"),
+    summary: longText("Resumen", "1–2 líneas."),
+    status: text("Estado", 'Opcional. Badge visible, p. ej. "En desarrollo" / "In Progress".').optional(),
+    featured: z.boolean().optional().meta({ title: "Destacado" }),
+    details: list(
+      "Detalles",
+      z.object({ label: text("Etiqueta"), body: longText("Texto") }).meta({ title: "Detalle" }),
+    ),
+    tags: list("Stack / tecnologías"),
+    repoUrl: z
+      .url({ protocol: /^https$/ })
+      .optional()
+      .meta({ title: "Repositorio", description: "Opcional. URL pública (GitHub); vacío = sin enlace." }),
+  })
+  .meta({ title: "Proyecto" });
+
 export const siteContentSchema = z
   .object({
     meta: z
@@ -151,6 +173,10 @@ export const siteContentSchema = z
             })
             .meta({ title: "Puesto" }),
         ),
+        projectsTitle: text("Título proyectos"),
+        projectsIntro: longText("Intro proyectos"),
+        projectsRepoCta: text("CTA repositorio"),
+        projects: list("Proyectos (el primero se muestra arriba)", projectSchema),
         capabilitiesTitle: text("Título capacidades"),
         capabilities: list("Capacidades"),
         locationTitle: text("Título ubicación"),
@@ -217,3 +243,4 @@ export const siteContentSchema = z
 export type SiteContent = z.infer<typeof siteContentSchema>;
 export type Faq = z.infer<typeof faqSchema>;
 export type ServicePackage = z.infer<typeof servicePackageSchema>;
+export type Project = z.infer<typeof projectSchema>;
