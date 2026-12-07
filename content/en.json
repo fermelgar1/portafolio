@@ -231,7 +231,8 @@
           "ElevenLabs API",
           "Webhooks",
           "REST APIs"
-        ]
+        ],
+        "repoUrl": "https://github.com/fermelgar1/elevenlabs-voice-agent"
       }
     ],
     "capabilitiesTitle": "What I do",
